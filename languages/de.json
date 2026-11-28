@@ -1,0 +1,1837 @@
+{
+  "QUICKNPC": {
+    "actions": {
+      "attack": "Angriff",
+      "equipment": "Ausrüstung",
+      "guard": "Beschützen",
+      "hinder": "Aufhalten",
+      "inventory": "Inventar",
+      "objective": "Zielsetzung",
+      "skill": "Fähigkeit",
+      "spell": "Zauber",
+      "study": "Untersuchen"
+    },
+    "attacks": {
+      "melee": "Nahkampf",
+      "normal": "Normaler Angriff",
+      "ranged": "Fernkampf",
+      "special": {
+        "causesStatus": "Ziele, die von diesem Angriff getroffen werden, erleiden {status}.",
+        "ignoreResistance": "Schaden, der durch diesen Angriff verursacht wird, ignoriert Resistenzen.",
+        "multi2": "<b>Multi (2)</b>",
+        "targetsMDef": "Dieser Angriff zielt auf die Magieverteidigung statt auf die Verteidigung."
+      },
+      "strong": "Starker Angriff"
+    },
+    "attributeDice": {
+      "d10": "W10",
+      "d12": "W12",
+      "d6": "W6",
+      "d8": "W8"
+    },
+    "attributes": {
+      "dex": "GES",
+      "ins": "EIN",
+      "mig": "MAT",
+      "wlp": "WLK"
+    },
+    "bossSkills": {
+      "adaptiveAffinities": {
+        "name": "Anpassungsfähige Affinitäten",
+        "description": "Ändere deine Affinitäten als Reaktion auf erlittenen Schaden.",
+        "ruleText": "<div>Bestiary Volume I, S. 66</div>"
+      },
+      "attrition": {
+        "name": "Zermürbung",
+        "description": "Schlage zurück, wenn du eine vergleichende Probe verlierst.",
+        "ruleText": {
+          "default": "<div>Bestiary Volume I, S. 62</div><div>Status: {status}</div><div>Effekt: {effect}</div>",
+          "additionalStatus": "<div>Bestiary Volume I, S. 62</div><div>Status: {status}</div><div>Effekt: {effect}</div><div>Zusätzlicher Status: {additionalStatus}</div>"
+        },
+        "choices": {
+          "effect": {
+            "label": "Effekt wählen",
+            "drainHp": "LP entziehen",
+            "drainMp": "GP entziehen",
+            "additionalStatus": "Zusätzlicher Statuseffekt"
+          },
+          "additionalStatus": {
+            "label": "Zusätzlichen Statuseffekt wählen"
+          }
+        }
+      },
+      "auraOfSuffering": {
+        "name": "Aura des Leidens",
+        "description": "Verhindere die Genesung von einem bestimmten Statuseffekt.",
+        "ruleText": "<div>Bestiary Volume I, S. 55</div><div>Status: {status}</div>"
+      },
+      "autoCounter": {
+        "name": "Auto-Konter",
+        "description": "Schlage zurück, wenn du Schaden erleidest.",
+        "ruleText": "<div>Bestiary Volume I, S. 56</div><div>Reaktion: {reaction}</div>",
+        "choices": {
+          "reaction": {
+            "label": "Reaktion wählen",
+            "attack": "Normaler Angriff",
+            "spell": "Bestimmter Zauber"
+          }
+        }
+      },
+      "binaryElements": {
+        "name": "Binäre Elemente",
+        "description": "Wechsle regelmäßig zwischen gegensätzlichen Affinitäten.",
+        "ruleText": "<div>Bestiary Volume I, S. 60</div><div>Elementpaare: {elements}</div>",
+        "choices": {
+          "elements": {
+            "label": "Elementpaare wählen",
+            "airEarth": "Luft/Erde",
+            "darkLight": "Finster/Licht",
+            "fireIce": "Feuer/Eis"
+          }
+        }
+      },
+      "callReinforcements": {
+        "name": "Verstärkung rufen",
+        "description": "Nutze Ultima-Punkte, um Verstärkung zu beschwören.",
+        "actionText": "<div>Bestiary Volume I, S. 64</div>"
+      },
+      "camouflage": {
+        "name": "Tarnung",
+        "description": "Werde vorübergehend nicht anvisierbar.",
+        "ruleText": "<div>Bestiary Volume I, S. 66</div><div>Effekt: {effect}</div>",
+        "choices": {
+          "effect": {
+            "label": "Effekt wählen",
+            "invisible": "Unsichtbar werden",
+            "untargetableMelee": "Nicht durch Nahkampfangriffe anvisierbar",
+            "untargetableRangedSpells": "Nicht durch Zauber und Fernkampfangriffe anvisierbar"
+          }
+        }
+      },
+      "catastropheCharger": {
+        "name": "Katastrophen-Aufladung",
+        "description": "Lade eine verheerende Explosion mithilfe der GP deiner Verbündeten auf.",
+        "actionText": "<div>Bestiary Volume I, S. 58</div><div>Schadenstyp: {damageType}</div><div>Status: {status}</div>"
+      },
+      "catchMeIfYouCan": {
+        "name": "Fang mich doch",
+        "description": "Nutze eine Verfolgungsuhr, um außer Reichweite der SCs zu bleiben.",
+        "actionText": "<div>Bestiary Volume I, S. 66</div>"
+      },
+      "corrosiveStatus": {
+        "actionText": "<div>Bestiary Volume I, S. 58</div><div>Schaden: {damageType}</div><div>Status: {status}</div>",
+        "description": "Verursache Schaden an Gegnern, die unter einem bestimmten Statuseffekt leiden.",
+        "name": "Ätzender Status"
+      },
+      "countdown": {
+        "name": "Countdown",
+        "description": "Nutze eine Countdown-Uhr, um den Druck zu erhöhen.",
+        "ruleText": "<div>Bestiary Volume I, S. 62</div>"
+      },
+      "counterSummoning": {
+        "name": "Gegenbeschwörung",
+        "description": "Beschwöre Verstärkung als Reaktion auf erlittenen Schaden.",
+        "ruleText": "<div>Bestiary Volume I, S. 64</div>"
+      },
+      "crisisStatus": {
+        "name": "Krisen-Status",
+        "description": "Belege Gegner mit bestimmten Statuseffekten, sobald du in Krise gerätst.",
+        "ruleText": "<div>Bestiary Volume I, S. 56</div><div>Statuseffekt(e): {status}</div>"
+      },
+      "cruelTwist": {
+        "name": "Grausame Wendung",
+        "description": "Tausche den Füllstand zweier Uhren.",
+        "ruleText": "<div>Bestiary Volume I, S. 62</div>"
+      },
+      "crushingAdvantage": {
+        "description": "Fülle oder leere Uhren, ohne Proben würfeln zu müssen.",
+        "name": "Erdrückender Vorteil",
+        "ruleText": "<div>Bestiary Volume I, S. 63</div>"
+      },
+      "defensiveStance": {
+        "name": "Defensive Haltung",
+        "description": "Reduziere erlittenen Schaden.",
+        "ruleText": "<div>Bestiary Volume I, S. 66</div>"
+      },
+      "destructiveFormation": {
+        "name": "Zerstörerische Formation",
+        "description": "Nutze deine Verbündeten, um allen Gegnern Schaden zuzufügen.",
+        "actionText": "<div>Bestiary Volume I, S. 58</div><div>Schadenstyp: {damageType}</div>"
+      },
+      "devastation": {
+        "name": "Verwüstung",
+        "description": "Erhalte Zugriff auf den Zauber Verwüstung."
+      },
+      "doom": {
+        "name": "Verhängnis",
+        "description": "Bereite deinen ultimativen Angriff mithilfe einer Verhängnis-Uhr vor.",
+        "actionText": "<div>Bestiary Volume I, S. 59</div>"
+      },
+      "elementalCrisis": {
+        "description": "Ändere deine Elementar-Affinitäten und Schadenstypen, sobald du in Krise gerätst.",
+        "name": "Elementare Krise",
+        "ruleText": "<div>Bestiary Volume I, S. 60</div>"
+      },
+      "elementalStance": {
+        "name": "Elementare Haltung",
+        "description": "Wechsle zyklisch durch elementar ausgerichtete Haltungen.",
+        "ruleText": "<div>Bestiary Volume I, S. 61</div><div>Auslöser für Haltungswechsel: {trigger}</div><div>Haltungen: {stances}</div>",
+        "choices": {
+          "trigger": {
+            "label": "Auslöser für Haltungswechsel wählen",
+            "attack": "Nach normalem Angriff",
+            "guard": "Nach Beschützen-Aktion",
+            "vulnerability": "Nach Treffer auf Anfälligkeit",
+            "combatRound": "Ende der Kampfrunde"
+          },
+          "stances": {
+            "label": "Verfügbare Haltungen",
+            "air": "Luft-Haltung",
+            "bolt": "Blitz-Haltung",
+            "dark": "Finster-Haltung",
+            "earth": "Erde-Haltung",
+            "fire": "Feuer-Haltung",
+            "ice": "Eis-Haltung",
+            "light": "Licht-Haltung"
+          }
+        }
+      },
+      "emergencyReinforcements": {
+        "name": "Notfall-Verstärkung",
+        "description": "Beschwöre Verstärkung, während du dich in Krise befindest.",
+        "ruleText": "<div>Bestiary Volume I, S. 65</div>"
+      },
+      "hellishGamble": {
+        "name": "Höllisches Glücksspiel",
+        "description": "Schleudere zufällige, verheerende Explosionen über das Schlachtfeld.",
+        "actionText": "<div>Bestiary Volume I, S. 59</div><div>Schadenstyp: {damageType}</div>"
+      },
+      "iKnowYouWell": {
+        "name": "Ich kenne dich gut",
+        "description": "Behindere die SCs mithilfe ihrer eigenen Charakterzüge.",
+        "ruleText": "<div>Bestiary Volume I, S. 63</div>"
+      },
+      "lifeAndDeath": {
+        "name": "Leben und Tod",
+        "description": "Verstärke Veränderungen an LP.",
+        "ruleText": "<div>Bestiary Volume I, S. 55</div>"
+      },
+      "markOfSharedPain": {
+        "name": "Mal des geteilten Schmerzes",
+        "description": "Markiere Gegner und leite erlittenen Schaden teilweise auf markierte Ziele um.",
+        "ruleText": "<div>Bestiary Volume I, S. 56</div><div>Quelle des Mals: {markSource}</div><div>Auslöser des Mals: {markTrigger}</div>",
+        "choices": {
+          "markSource": {
+            "label": "Quelle der Male wählen",
+            "boss": "Boss",
+            "ally": "Verbündeter"
+          },
+          "markTrigger": {
+            "label": "Wählen, wodurch ein Mal angewendet wird",
+            "attack": "Normale Angriffe",
+            "spell": "Offensive Zauber"
+          }
+        }
+      },
+      "nearAndFar": {
+        "name": "Nah und Fern",
+        "description": "Schränke ein, wann Wesen von Angriffen anvisiert werden können.",
+        "ruleText": "<div>Bestiary Volume I, S. 55</div><div>Eingeschränkt: {restriction}</div>",
+        "choices": {
+          "restriction": {
+            "label": "Eingeschränkte Angriffe wählen",
+            "restrictMelee": "Nahkampfangriffe",
+            "restrictRanged": "Fernkampfangriffe",
+            "restrictBoth": "Nah- & Fernkampfangriffe"
+          }
+        }
+      },
+      "nihilo": {
+        "name": "Nihilo",
+        "description": "Banne anhaltende Magie.",
+        "actionText": "<div>Bestiary Volume I, S. 59</div>"
+      },
+      "observeAndPunish": {
+        "name": "Beobachten und Bestrafen",
+        "description": "Bestrafe jeden hart, der deinen Zorn auf sich zieht.",
+        "ruleText": "<div>Bestiary Volume I, S. 57</div><div>Auslöser: {trigger}</div><div>Status: {status}</div>",
+        "choices": {
+          "trigger": {
+            "label": "Auslöser wählen",
+            "boss": "Hat dem Boss Schaden zugefügt",
+            "ally": "Hat einem Verbündeten des Bosses Schaden zugefügt",
+            "action": "Hat die Aktion Zauber oder Fähigkeit genutzt"
+          }
+        }
+      },
+      "partRegeneration": {
+        "description": "Erhole dich von Statuseffekten und beschwöre Verstärkung, wenn du in Krise gerätst.",
+        "name": "Teil-Regeneration",
+        "ruleText": "<div>Bestiary Volume I, S. 65</div>"
+      },
+      "perfectCoordination": {
+        "name": "Perfekte Koordination",
+        "description": "Verbündete können deine Ultima-Punkte für Neuwürfe ausgeben.",
+        "ruleText": "<div>Bestiary Volume I, S. 65</div>"
+      },
+      "regeneration": {
+        "name": "Regeneration",
+        "description": "Regeneriere deine Ressourcen, während du dich in Krise befindest.",
+        "ruleText": "<div>Bestiary Volume I, S. 66</div><div>Ressource: {resource}</div>"
+      },
+      "ruinousInfluence": {
+        "name": "Verderblicher Einfluss",
+        "description": "Zwinge die SCs zu einem Patzer bei einer vergleichenden Probe.",
+        "ruleText": "<div>Bestiary Volume I, S. 63</div>"
+      },
+      "secondWind": {
+        "name": "Zweiter Atem",
+        "description": "Regeneriere LP und entferne Statuseffekte, wenn du das erste Mal in Krise gerätst.",
+        "ruleText": "<div>Bestiary Volume I, S. 67</div>"
+      },
+      "temporaryDefenses": {
+        "choice": "Verteidigungswert wählen",
+        "def": "Verteidigung",
+        "description": "Behandle eine deiner Verteidigungen als festen Wert, bis du in Krise gerätst.",
+        "mDef": "Magieverteidigung",
+        "name": "Temporäre Verteidigung",
+        "ruleText": "<div>Bestiary Volume I, S. 67</div><div>Gewählter Verteidigungswert: {defense}</div>"
+      },
+      "tyrantsDecree": {
+        "name": "Erlass des Tyrannen",
+        "description": "Verbiete bestimmte Aktionen und bestrafe jene, die gegen den Erlass verstoßen.",
+        "actionText": "<div>Bestiary Volume I, S. 57</div><div>Aktion(en): {actions}</div><div>Strafe: {sanction}</div>",
+        "choices": {
+          "actions": {
+            "label": "Strafbare Aktionen wählen"
+          },
+          "sanction": {
+            "label": "Strafe wählen",
+            "hinder": "Aufhalten-Aktion",
+            "attack": "Normaler Angriff",
+            "spell": "Offensiver Zauber"
+          }
+        }
+      },
+      "undo": {
+        "name": "Rückgängig",
+        "description": "Drehe die Zeit zurück, um nicht besiegt zu werden.",
+        "ruleText": "<div>Bestiary Volume I, S. 67</div>"
+      },
+      "vampiricFormation": {
+        "name": "Vampirische Formation",
+        "description": "Erhalte Lebensraub, solange du Verbündete hast.",
+        "ruleText": "<div>Bestiary Volume I, S. 67</div>"
+      },
+      "youJustProvedMyPoint": {
+        "name": "Du hast meinen Punkt bewiesen",
+        "description": "Mache das Ausgeben von Fabula-Punkten zu einem riskanten Unterfangen.",
+        "ruleText": "<div>Bestiary Volume I, S. 57</div>"
+      },
+      "zombification": {
+        "description": "Kehre Heilung in Schaden um, wenn das Ziel unter einem bestimmten Statuseffekt leidet.",
+        "name": "Zombifizierung",
+        "ruleText": "<div>Bestiary Volume I, S. 55</div><div>Gewählter Status: {status}</div>"
+      }
+    },
+    "commonChoices": {
+      "attribute": "Attribut wählen",
+      "damageType": "Schadenstyp wählen",
+      "resource": "Ressource wählen",
+      "status": "Statuseffekt wählen",
+      "status1": "Erster Statuseffekt",
+      "status2": "Zweiter Statuseffekt"
+    },
+    "commonSkills": {
+      "additionalRoleSkill": {
+        "description": "Erhalte eine zusätzliche Rollenfähigkeit.",
+        "name": "Zusätzliche Rollenfähigkeit"
+      },
+      "bonusHp": {
+        "description": "Füge 10 LP pro Soldaten-Äquivalent hinzu.",
+        "name": "Bonus-LP"
+      },
+      "flying": {
+        "description": "Erhalte Fliegend.",
+        "name": "Fliegend",
+        "ruleText": "<div>Grundregelwerk, S. 307</div>"
+      },
+      "none": {
+        "description": "Keine Fähigkeit hinzufügen.",
+        "name": "Keine"
+      },
+      "normalAttackIgnoreResistance": {
+        "description": "Schaden des normalen Angriffs ignoriert Resistenzen.",
+        "name": "Normaler Angriff ignoriert Resistenzen"
+      },
+      "normalAttackMagic": {
+        "description": "Normaler Angriff zielt auf M. Vert. statt auf Vert.",
+        "name": "Magischer normaler Angriff"
+      },
+      "normalAttackMpRecovery": {
+        "description": "Normaler Angriff regeneriert GP bei einem Treffer.",
+        "name": "Normaler Angriff GP-Erholung",
+        "specialText": "Wenn dieser Angriff ein oder mehrere Ziele trifft, regenerierst du {amount} GP."
+      },
+      "normalAttackMulti2": {
+        "description": "Normaler Angriff erhält Multi (2).",
+        "name": "Normaler Angriff Multi (2)"
+      },
+      "normalAttackStatus": {
+        "description": "Normaler Angriff verursacht einen Statuseffekt.",
+        "name": "Normaler Angriff Statuseffekt"
+      },
+      "oneImmunity": {
+        "description": "Erhalte eine zusätzliche Immunität.",
+        "name": "Zusätzliche Immunität"
+      },
+      "oneImmunityExceptPhysical": {
+        "description": "Erhalte eine zusätzliche Immunität gegen einen beliebigen Schadenstyp außer Physisch.",
+        "name": "Eine Immunität"
+      },
+      "strongAttackMagic": {
+        "description": "Starker Angriff zielt auf M. Vert. statt auf Vert.",
+        "name": "Magischer starker Angriff"
+      },
+      "twoResistances": {
+        "description": "Erhalte zwei zusätzliche Resistenzen gegen beliebige Schadenstypen.",
+        "name": "Zwei zusätzliche Resistenzen"
+      },
+      "twoResistancesExceptPhysical": {
+        "description": "Erhalte zwei zusätzliche Resistenzen gegen beliebige Schadenstypen außer Physisch.",
+        "name": "Zwei Resistenzen"
+      }
+    },
+    "damageType": {
+      "air": "Luft",
+      "bolt": "Blitz",
+      "dark": "Finster",
+      "earth": "Erde",
+      "fire": "Feuer",
+      "ice": "Eis",
+      "light": "Licht",
+      "physical": "Physisch",
+      "poison": "Gift"
+    },
+    "dataType": {
+      "role": "Rolle",
+      "species": "Spezies",
+      "unknown": "Unbekannt"
+    },
+    "designer": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "open": "NSC-Designer öffnen",
+      "skill": {
+        "attackSpecialEffect": {
+          "choices": {
+            "attack": {
+              "label": "Angriff"
+            },
+            "effect": {
+              "default": "Beschreibe den Effekt... ",
+              "label": "Effekt"
+            }
+          },
+          "description": "Füge einem der Basis-Angriffe des NSCs einen Spezialeffekt hinzu.",
+          "label": "Angriffs-Spezialeffekt"
+        },
+        "crisisEffect": {
+          "choices": {
+            "name": {
+              "default": "Krisen-Effekt",
+              "label": "Name"
+            },
+            "text": {
+              "default": "Beschreibe, was sich ändert...",
+              "label": "Effekt"
+            }
+          },
+          "description": "Füge einen Effekt hinzu, der aktiv wird, solange sich der NSC in Krise befindet.",
+          "label": "Krisen-Effekt",
+          "prefix": "Solange sich dieser NSC in Krise befindet, erhält er Folgendes:"
+        },
+        "damageAbsorption": {
+          "choices": {
+            "absorption": {
+              "label": "Schadenstyp wählen"
+            }
+          },
+          "description": "Werte eine Resistenz oder Immunität zu Absorption auf.",
+          "label": "Schadensabsorption"
+        },
+        "damageImmunity": {
+          "choices": {
+            "immunity": {
+              "label": "Schadenstyp wählen"
+            }
+          },
+          "description": "Werte eine Resistenz zu Immunität auf.",
+          "label": "Schadensimmunität"
+        },
+        "damageResistance": {
+          "choices": {
+            "resistance": {
+              "label": "Schadenstyp wählen"
+            }
+          },
+          "description": "Werte eine neutrale Affinität zu Resistenz auf oder entferne eine durch die Spezies des NSCs verursachte Anfälligkeit.",
+          "label": "Schadensresistenz"
+        },
+        "damageVulnerability": {
+          "choice": {
+            "vulnerability": {
+              "label": "Schadenstyp"
+            }
+          },
+          "description": "Füge eine Anfälligkeit hinzu und erhalte eine zusätzliche Fähigkeit (oder zwei für eine Anfälligkeit gegen physischen Schaden).",
+          "label": "Schadensanfälligkeit"
+        },
+        "finalAct": {
+          "choices": {
+            "name": {
+              "default": "Letzter Akt",
+              "label": "Name"
+            },
+            "text": {
+              "default": "Beschreibe, was passiert...",
+              "label": "Effekt"
+            }
+          },
+          "description": "Füge eine Regel hinzu, die ausgelöst wird, wenn der NSC auf 0 LP fällt.",
+          "label": "Letzter Akt",
+          "prefix": "Wenn dieser NSC auf 0 LP fällt, geschieht Folgendes:"
+        },
+        "improveDefenses": {
+          "choices": {
+            "improvement": {
+              "defImprovement": " +2 Vert. / +1 M. Vert.",
+              "label": "Verbesserung wählen",
+              "mDefImprovement": " +2 M. Vert. / +1 Vert."
+            }
+          },
+          "description": "Verbessere die Verteidigungen des NSCs. Diese Fähigkeit kann zweimal gewählt werden, einmal für jede Option.",
+          "label": "Verteidigungen verbessern"
+        },
+        "improveHitPoints": {
+          "description": "Der NSC erhält einen Bonus von +10 auf Lebenspunkte.",
+          "label": "Lebenspunkte verbessern"
+        },
+        "improveInitiative": {
+          "description": "Der NSC erhält einen Bonus von +4 auf seinen Initiativewert.",
+          "label": "Initiative verbessern"
+        },
+        "reaction": {
+          "choices": {
+            "name": {
+              "default": "Reaktion",
+              "label": "Name"
+            },
+            "text": {
+              "default": "Beschreibe den ausgelösten Effekt...",
+              "label": "Effekt"
+            },
+            "trigger": {
+              "default": "Beschreibe die Auslösebedingung...",
+              "heading": "Auslöser:",
+              "label": "Auslöser"
+            }
+          },
+          "description": "Füge eine Regel hinzu, die es dem NSC erlaubt, auf einen Auslöser zu reagieren.",
+          "label": "Reaktion"
+        },
+        "specialized": {
+          "choices": {
+            "specialization": {
+              "accuracySpecialization": {
+                "label": "+3 auf Präzisionsproben"
+              },
+              "label": "Spezialisierung wählen",
+              "magicSpecialization": {
+                "label": "+3 auf Magieproben"
+              },
+              "opposedCheckSpecialization": {
+                "label": "+3 auf vergleichende Proben",
+                "name": "Bonus auf vergleichende Proben",
+                "summary": "Dieser NSC erhält einen Bonus von +3 auf vergleichende Proben, die in sein Fachgebiet fallen."
+              }
+            }
+          },
+          "description": "Gewähre dem NSC einen Bonus auf bestimmte Proben.",
+          "label": "Spezialisiert"
+        },
+        "spellcaster": {
+          "choices": {
+            "spells": {
+              "label": "Anzahl der Zauber wählen",
+              "oneSpell": "Ein Zauber und +10 Bonus auf Geistpunkte.",
+              "twoSpells": "Zwei Zauber"
+            }
+          },
+          "description": "Der NSC erhält Zugriff auf Zauber.",
+          "label": "Zauberwirker"
+        },
+        "statusEffectImmunity": {
+          "choices": {
+            "status": {
+              "label": "Statuseffekte wählen"
+            }
+          },
+          "description": "Der NSC erhält Immunität gegen zwei Statuseffekte.",
+          "label": "Statusimmunität"
+        },
+        "uniqueAction": {
+          "choices": {
+            "name": {
+              "default": "Einzigartige Aktion",
+              "label": "Name"
+            },
+            "text": {
+              "default": "Beschreibe den Effekt...",
+              "label": "Effekt"
+            }
+          },
+          "description": "Gewähre dem NSC eine einzigartige Fähigkeiten-Aktion.",
+          "label": "Einzigartige Aktion",
+          "prefix": "Dieser NSC kann die Aktion Fähigkeit nutzen, um folgenden Effekt zu erzielen:"
+        },
+        "upgradeDamage": {
+          "choices": {
+            "upgradeTarget": {
+              "label": "Angriff oder Zauber wählen"
+            }
+          },
+          "description": "Erhöhe den Schaden eines Basis-Angriffs oder Zaubers um +5.",
+          "label": "Schaden verbessern"
+        }
+      },
+      "title": "NSC-Designer",
+      "unallocatedSkills": "Unverteilte Fähigkeiten: {unallocatedSkills}"
+    },
+    "error": {
+      "invalidDataFile": "Ungültige Datendatei '{file}'. Siehe Log für weitere Informationen.",
+      "unableToLoadDataFile": "Datendatei '{file}' konnte nicht geladen werden. Siehe Log für weitere Informationen.",
+      "unknownChoice": "Bedingte Änderungen verweisen auf eine unbekannte Auswahl: {choice}",
+      "unknownChoiceOption": "Bedingte Änderungen verweisen auf eine unbekannte Auswahloption: {choice} -> {option}",
+      "unknownSpellList": "Schritt 'ChooseSpell' verweist auf eine unbekannte Zauberliste: {spellList}"
+    },
+    "negativeSkills": {
+      "finalDelay": {
+        "name": "Letzte Verzögerung",
+        "description": "Drehe eine vorteilhafte Uhr zurück, wenn du besiegt wirst.",
+        "ruleText": "<div>Bestiary Volume I, S. 68</div>"
+      },
+      "finalDetonation": {
+        "description": "Verursache Schaden an deinen Verbündeten, wenn du besiegt wirst.",
+        "name": "Letzte Detonation",
+        "ruleText": "<div>Bestiary Volume I, S. 68</div><div>Gewählter Schadenstyp: {damageType}</div>"
+      },
+      "finalRestore": {
+        "description": "Regeneriere Ressourcen deiner Gegner, wenn du besiegt wirst.",
+        "name": "Letzte Erholung",
+        "ruleText": "<div>Bestiary Volume I, S. 68</div><div>Gewählte Ressource: {resource}</div>"
+      },
+      "finalStatus": {
+        "name": "Letzter Status",
+        "description": "Belege deine Verbündeten mit einem Statuseffekt, wenn du besiegt wirst.",
+        "ruleText": "<div>Bestiary Volume I, S. 68</div><div>Status: {status}</div>"
+      },
+      "finalWeakening": {
+        "name": "Letzte Schwächung",
+        "description": "Mache einen Champion anfällig, wenn du besiegt wirst.",
+        "ruleText": "<div>Bestiary Volume I, S. 69</div><div>Schadenstyp: {damageType}</div>"
+      },
+      "forcedLanding": {
+        "name": "Notlandung",
+        "description": "Verliere die Vorteile von Fliegend für die Runde, nachdem du deinen starken Angriff genutzt hast.",
+        "ruleText": "<div>Bestiary Volume I, S. 69</div>"
+      },
+      "painfulMiss": {
+        "attack": {
+          "label": "Angriff wählen",
+          "normal": "Normaler Angriff",
+          "strong": "Starker Angriff"
+        },
+        "description": "Verursache Schaden an dir selbst oder Verbündeten, wenn du mit deinen Angriffen verfehlst.",
+        "name": "Schmerzhafter Fehlschlag",
+        "ruleText": {
+          "noChoice": "<div>Bestiary Volume I, S. 69</div><div>Gewählter Angriff: Normaler Angriff</div><div>Gewähltes Ziel: {target}</div>",
+          "withChoice": "<div>Bestiary Volume I, S. 69</div><div>Gewählter Angriff: {attack}</div><div>Gewähltes Ziel: {target}</div>"
+        },
+        "target": {
+          "ally": {
+            "label": "Deine Verbündeten",
+            "rule": "Einer deiner Verbündeten zufällig gewählt"
+          },
+          "label": "Ziel wählen",
+          "self": {
+            "label": "Du selbst",
+            "rule": "Du selbst"
+          }
+        }
+      },
+      "statusBind": {
+        "name": "Statusbindung",
+        "description": "Statuseffekte hindern dich daran, bestimmte Aktionen auszuführen.",
+        "ruleText": "<div>Bestiary Volume I, S. 69</div><div>Normaler Angriff: {normalAttack}</div><div>Starker Angriff: {strongAttack}</div><div>Fähigkeit-Aktion: {skillAction}</div><div>Zauber-Aktion: {spellAction}</div>",
+        "choices": {
+          "normalAttack": {
+            "label": "Normaler Angriff"
+          },
+          "strongAttack": {
+            "label": "Starker Angriff"
+          },
+          "skillAction": {
+            "label": "Fähigkeit-Aktion"
+          },
+          "spellAction": {
+            "label": "Zauber-Aktion"
+          }
+        }
+      }
+    },
+    "pretty": {
+      "attributes": "【{attr1} + {attr2}】",
+      "damage": "【HW + {damage}】"
+    },
+    "preview": {
+      "actions": "Andere Aktionen",
+      "affinity": {
+        "abs": "AB",
+        "imm": "IM",
+        "res": "RS",
+        "vul": "AN"
+      },
+      "basicAttacks": "Basis-Angriffe",
+      "damage": "Schaden",
+      "damageType": {
+        "air": "Luft",
+        "bolt": "Blitz",
+        "dark": "Finster",
+        "earth": "Erde",
+        "fire": "Feuer",
+        "ice": "Eis",
+        "light": "Licht",
+        "physical": "Physisch",
+        "poison": "Gift"
+      },
+      "def": "Vert.",
+      "dex": "GES",
+      "hp": "LP",
+      "init": "Init.",
+      "ins": "EIN",
+      "level": "ST",
+      "mDef": "M. Vert.",
+      "mig": "MAT",
+      "mp": "GP",
+      "opportunity": "Gelegenheit:",
+      "rules": "Spezialregeln",
+      "spells": "Zauber",
+      "statusImmunity": "Immun gegen {status}",
+      "traits": "Charakterzüge:",
+      "unknown": "???",
+      "wlp": "WLK"
+    },
+    "rank": {
+      "champion": "Champion",
+      "champion1": "Champion (1)",
+      "champion2": "Champion (2)",
+      "champion3": "Champion (3)",
+      "champion4": "Champion (4)",
+      "champion5": "Champion (5)",
+      "champion6": "Champion (6)",
+      "elite": "Elite",
+      "soldier": "Soldat"
+    },
+    "resource": {
+      "hp": "LP",
+      "ip": "IP",
+      "mp": "GP"
+    },
+    "role": {
+      "brute": {
+        "badTemper": {
+          "description": "Erhalte Boni, solange du dich in Krise befindest.",
+          "name": "Jähzorn",
+          "ruleText": "<div>Bestiary Volume I, S. 32</div><div>Krisen-Effekt: {effect}</div>",
+          "choices": {
+            "effect": {
+              "label": "Krisen-Effekt wählen",
+              "statusImmunity": "Statusimmunitäten",
+              "extraDamage": "Zusatzschaden."
+            }
+          }
+        },
+        "collapse": {
+          "description": "Fülle eine Uhr, wenn dein starker Angriff verfehlt; verursache Schaden, wenn die Uhr voll ist.",
+          "name": "Zusammenbruch",
+          "ruleText": "<div>Bestiary Volume I, S. 33</div>"
+        },
+        "collateralDamage": {
+          "description": "Verursache Schaden, wenn du die Aktion Aufhalten nutzt.",
+          "name": "Kollateralschaden",
+          "ruleText": "<div>Bestiary Volume I, S. 32</div><div>Gewählter Schadenstyp: {damageType}</div>"
+        },
+        "crush": {
+          "attackSpecialText": "Getroffene Gegner werden zu möglichen Zielen für Zerquetschen.",
+          "description": "Packe Gegner und füge gepackten Gegnern Schaden zu, ohne eine Probe würfeln zu müssen.",
+          "name": "Zerquetschen",
+          "ruleText": "<div>Bestiary Volume I, S. 33</div>"
+        },
+        "dieHard": {
+          "description": "Überlebe tödlichen Schaden einmalig.",
+          "name": "Zäh wie Leder",
+          "ruleText": "<div>Bestiary Volume I, S. 32</div>"
+        },
+        "enhancingGuard": {
+          "description": "Verursache mehr Schaden und ignoriere Resistenzen, nachdem du geschützt hast.",
+          "name": "Verstärkendes Beschützen",
+          "ruleText": "<div>Bestiary Volume I, S. 33</div>"
+        },
+        "name": "Grobian",
+        "soreLoser": {
+          "description": "Verursache manchmal Statuseffekte, nachdem du eine vergleichende Probe verloren hast.",
+          "name": "Schlechter Verlierer",
+          "ruleText": "<div>Bestiary Volume I, S. 33</div>"
+        },
+        "specialArmor": {
+          "attacks": "Angriffe",
+          "description": "Erleide in Krise weniger Schaden durch eine bestimmte Art von Aktionen.",
+          "name": "Spezialrüstung",
+          "ruleText": "<div>Bestiary Volume I, S. 32</div><div>Aktionstyp: {type}</div>",
+          "skills": "Fähigkeiten",
+          "spells": "Zauber",
+          "type": "Aktion auswählen"
+        },
+        "spells": {
+          "description": "Erhalte Zugriff auf zwei verschiedene Zauber aus einer Liste mit Fokus auf Statuseffekte und Überleben.",
+          "name": "Zauber"
+        },
+        "statusImmunities": {
+          "description": "Erhalte Immunität gegen zwei der folgenden Statuseffekte: Vergiftet, Erschüttert, Verlangsamt",
+          "name": "Statusimmunitäten"
+        },
+        "steadyRecovery": {
+          "description": "Erhole dich unter bestimmten Umständen von Statuseffekten.",
+          "name": "Stetige Erholung",
+          "ruleText": "<div>Bestiary Volume I, S. 33</div>"
+        },
+        "strongAttackRanged": {
+          "description": "Starker Angriff wird zu einem Fernkampfangriff und verursacht Statuseffekte.",
+          "name": "Starker Fernkampfangriff"
+        },
+        "vengefulAttack": {
+          "description": "Führe einen letzten starken Angriff aus, nachdem du tödlichen Schaden erlitten hast.",
+          "name": "Racheangriff",
+          "ruleText": "<div>Bestiary Volume I, S. 32</div>"
+        }
+      },
+      "hunter": {
+        "ambush": {
+          "description": "Erhöhe eine bestimmte Attributswürfelgröße während der ersten Konfliktrunde.",
+          "name": "Hinterhalt",
+          "ruleText": "<div>Bestiary Volume I, S. 37</div><div>Gewähltes Attribut: {attribute}</div>"
+        },
+        "elusive": {
+          "description": "Verhindere Schaden, solange du unter keinen Statuseffekten leidest.",
+          "name": "Schwer fassbar",
+          "ruleText": "<div>Bestiary Volume I, S. 37</div>"
+        },
+        "emergencyCamouflage": {
+          "description": "Werde für kurze Zeit unsichtbar, sobald du in Krise gerätst.",
+          "name": "Notfalltarnung",
+          "ruleText": "<div>Bestiary Volume I, S. 36</div>"
+        },
+        "extraDamage": {
+          "condition": "Bedingung wählen:",
+          "crisis": "sich in Krise befinden",
+          "description": "Verursache mit diesem Angriff mehr Schaden, wenn eine bestimmte Bedingung erfüllt ist.",
+          "martialArmor": "eine martialische Rüstung ausgerüstet haben",
+          "multipleStatuses": "unter zwei oder mehr Statuseffekten leiden",
+          "name": "Zusatzschaden",
+          "noMartialArmor": "keine martialische Rüstung ausgerüstet haben",
+          "notCrisis": "sich nicht in Krise befinden",
+          "specialText": "Dieser Angriff verursacht 5 Zusatzschaden gegen Wesen, die {condition}.",
+          "specificStatus": "unter {status} leiden",
+          "specificStatusLabel": "unter einem bestimmten Statuseffekt leiden",
+          "specificStatusSelect": "Statuseffekt wählen",
+          "spell": "von einem oder mehreren Zaubern mit der Dauer \"Szene\" betroffen sind",
+          "turnTaken": "in dieser Runde bereits am Zug waren"
+        },
+        "falseSenseOfSecurity": {
+          "description": "Nutze die Fehlschläge deiner Verbündeten zu deinem Vorteil.",
+          "name": "Falsche Sicherheit",
+          "ruleText": "<div>Bestiary Volume I, S. 36</div>"
+        },
+        "huntersBait": {
+          "action": "Aktion",
+          "description": "Schlage gegen bestimmte Aktionen zurück.",
+          "melee": "Nahkampfangriffe",
+          "name": "Köder des Jägers",
+          "ranged": "Fernkampfangriffe",
+          "ruleText": "<div>Bestiary Volume I, S. 37</div><div>Gewählte Aktion: {action}</div>",
+          "spell": "Offensive Zauber"
+        },
+        "lifeSteal": {
+          "description": "Regeneriere LP, wenn du mit diesem Angriff Schaden verursachst.",
+          "name": "Lebensraub",
+          "specialText": "Wenn dieser Angriff dazu führt, dass ein oder mehrere Wesen Lebenspunkte verlieren, regeneriert dieser NSC Lebenspunkte in Höhe der Hälfte der auf diese Weise verlorenen Lebenspunkte."
+        },
+        "lightningFast": {
+          "description": "Verursache mehr Schaden während des Zuges eines anderen Wesens, solange du unter keinen Statuseffekten leidest.",
+          "name": "Blitzschnell",
+          "ruleText": "<div>Bestiary Volume I, S. 36</div>"
+        },
+        "name": "Jäger",
+        "opportunist": {
+          "description": "Verbessere unter bestimmten Bedingungen deine Chance auf kritische Erfolge bei vergleichenden Proben.",
+          "name": "Opportunist",
+          "ruleText": "<div>Bestiary Volume I, S. 37</div>"
+        },
+        "specialResistance": {
+          "description": "Sei resistent gegen Schaden durch Effekte mit einer bestimmten Anzahl an Zielen.",
+          "multi": "Zwei oder mehr Wesen",
+          "name": "Spezialresistenz",
+          "ruleText": "<div>Bestiary Volume I, S. 36</div><div>Wirksam gegen Effekte mit Zielen: {targets}</div>",
+          "single": "Ein Wesen",
+          "targets": "Anzahl der Ziele wählen"
+        },
+        "spells": {
+          "description": "Erhalte Zugriff auf zwei verschiedene Zauber aus einer Liste mit Fokus auf Schaden und Überleben.",
+          "name": "Zauber"
+        },
+        "strongAttack": {
+          "description": "Erhalte einen starken Angriff, der massiven Schaden an mehreren Zielen verursacht, dich aber deinen nächsten Zug kostet.",
+          "name": "Starker Angriff",
+          "special": "Nach dem Einsatz dieses Angriffs kann der NSC bis zum Ende seines nächsten Zuges keine Aktionen oder <b>freie Angriffe</b> ausführen."
+        },
+        "targetLock": {
+          "description": "Nutze Beschützen, um einen Gegner anzuvisieren und ihm mehr Schaden zuzufügen.",
+          "name": "Zielerfassung",
+          "ruleText": "<div>Bestiary Volume I, S. 37</div>"
+        }
+      },
+      "mage": {
+        "baselineOneSpellMpBonus": {
+          "description": "Wähle einen Zauber aus einer Basis-Zauberliste mit Fokus auf Schaden und erhalte +10 GP.",
+          "name": "Ein Zauber und Bonus-GP (Basis)"
+        },
+        "baselineTwoSpells": {
+          "description": "Wähle zwei Zauber aus einer Basis-Zauberliste mit Fokus auf Schaden.",
+          "name": "Zwei Zauber (Basis)"
+        },
+        "collateralDamage": {
+          "description": "Verursache Schaden, wenn du die Aktion Aufhalten nutzt.",
+          "name": "Kollateralschaden",
+          "ruleText": "<div>Bestiary Volume I, S. 40</div><div>Gewählter Schadenstyp: {damageType}</div>"
+        },
+        "elementDrain": {
+          "description": "Regeneriere GP, wenn du von Elementarschaden getroffen wirst.",
+          "name": "Elementar-Entzug",
+          "ruleText": "<div>Bestiary Volume I, S. 41</div>"
+        },
+        "elementShift": {
+          "description": "Ändere deine Affinitäten durch das Wirken von Zaubern.",
+          "name": "Elementarwechsel",
+          "ruleText": "<div>Bestiary Volume I, S. 41</div>"
+        },
+        "magicalMastery": {
+          "description": "Verbesserte Fähigkeit, mit magiebezogenen Uhren zu interagieren.",
+          "name": "Magische Meisterschaft",
+          "ruleText": "<div>Bestiary Volume I, S. 41</div>"
+        },
+        "name": "Magier",
+        "normalAttackVolatile": {
+          "description": "Normaler Angriff macht getroffene Ziele instabil.",
+          "name": "Instabiler normaler Angriff",
+          "specialText": "<div><b>Instabil:</b> Bestiary Volume I, S. 41</div>"
+        },
+        "oneSpellMpBonus": {
+          "description": "Wähle einen Zauber aus einer fortgeschrittenen Zauberliste mit Fokus auf Schaden und erhalte +10 GP.",
+          "name": "Ein Zauber und Bonus-GP (Fortgeschritten)"
+        },
+        "overwhelm": {
+          "description": "Verbessere unter bestimmten Bedingungen deine Chance auf kritische Erfolge bei vergleichenden Proben.",
+          "name": "Überwältigen",
+          "ruleText": "<div>Bestiary Volume I, S. 40</div>"
+        },
+        "soulburst": {
+          "description": "Andere Wesen regenerieren GP, wenn du auf 0 LP fällst.",
+          "name": "Seelenausbruch",
+          "ruleText": "<div>Bestiary Volume I, S. 40</div>"
+        },
+        "spells": {
+          "description": "Wähle Zauber aus einer fortgeschrittenen Zauberliste mit Fokus auf Schaden. Wähle entweder zwei Zauber oder einen Zauber und +10 GP.",
+          "name": "Mehr Zauber"
+        },
+        "statusImmunities": {
+          "description": "Erhalte Immunität gegen zwei der folgenden Statuseffekte: Benommen, Wütend, Vergiftet, Erschüttert",
+          "name": "Statusimmunitäten"
+        },
+        "twoSpells": {
+          "description": "Wähle zwei Zauber aus einer fortgeschrittenen Zauberliste mit Fokus auf Schaden.",
+          "name": "Zwei Zauber (Fortgeschritten)"
+        }
+      },
+      "saboteur": {
+        "accuracyCheckBonus": {
+          "description": "Erhalte einen Bonus von +3 auf Präzisionsproben.",
+          "name": "Bonus auf Präzisionsproben"
+        },
+        "auraOfUnease": {
+          "description": "Gegner können sich von den gewählten Statuseffekten nicht erholen.",
+          "name": "Aura des Unbehagens",
+          "ruleText": "<div>Bestiary Volume I, S. 44</div><div>Gewählte Statuseffekte: {status1} und {status2}</div>",
+          "status1": "Erster Statuseffekt",
+          "status2": "Zweiter Statuseffekt"
+        },
+        "cruelHypnosis": {
+          "actionText": "<div>Bestiary Volume I, S. 45</div><div>Gewählter Statuseffekt: {status}</div>",
+          "description": "Gib GP aus, um einen Gegner ein Ziel deiner Wahl angreifen zu lassen.",
+          "name": "Grausame Hypnose"
+        },
+        "entangle": {
+          "description": "Verhindere, dass Gegner freie Angriffe ausführen, wenn sie unter mehreren Statuseffekten leiden.",
+          "name": "Verstricken",
+          "ruleText": "<div>Bestiary Volume I, S. 44</div>"
+        },
+        "exhaustingCompromise": {
+          "description": "Gib GP aus, um unter bestimmten Umständen Uhren zu manipulieren.",
+          "name": "Erschöpfender Kompromiss",
+          "ruleText": "<div>Bestiary Volume I, S. 44</div>"
+        },
+        "hinderingSpecialist": {
+          "description": "Lasse einer erfolgreichen Aufhalten-Aktion eine weitere folgen.",
+          "name": "Aufhalten-Spezialist",
+          "ruleText": "<div>Bestiary Volume I, S. 44</div>"
+        },
+        "magicCheckBonus": {
+          "description": "Erhalte einen Bonus von +3 auf Magieproben.",
+          "name": "Bonus auf Magieproben"
+        },
+        "name": "Saboteur",
+        "normalAttackDrainIp": {
+          "description": "Entziehe Gegnern bei einem Treffer IP.",
+          "name": "IP entziehen",
+          "specialText": "Jedes getroffene Ziel verliert 1 IP."
+        },
+        "normalAttackDrainMp": {
+          "description": "Entziehe Gegnern bei einem Treffer GP.",
+          "name": "GP entziehen",
+          "specialText": "Jedes getroffene Ziel verliert eine <b>geringe</b> Menge GP."
+        },
+        "normalAttackStatus": {
+          "description": "Verursache bei einem Treffer einen Statuseffekt. Wütend oder Vergiftet zu wählen kostet eine weitere Anfälligkeit.",
+          "name": "Statuseffekt verursachen",
+          "specialText": "Jedes getroffene Ziel erleidet {status}."
+        },
+        "partingGift": {
+          "description": "Lasse deine Schwächen-Zauber detonieren, wenn du besiegt wirst.",
+          "name": "Abschiedsgeschenk",
+          "ruleText": "<div>Bestiary Volume I, S. 45</div>"
+        },
+        "secretTechnique": {
+          "description": "Nutze einen Angriff oder Zauber, ohne dass außer dem Ziel jemand etwas bemerkt.",
+          "name": "Geheimtechnik",
+          "ruleText": "<div>Bestiary Volume I, S. 45</div>"
+        },
+        "shadowOfDoubt": {
+          "description": "Verhindere unter bestimmten Umständen, dass SCs sich auf Charakterzüge und Bindungen berufen.",
+          "name": "Schatten des Zweifels",
+          "ruleText": "<div>Bestiary Volume I, S. 45</div>"
+        },
+        "spell": {
+          "description": "Erhalte einen Zauber aus einer Liste mit Fokus auf Störung. Erhalte außerdem +10 GP.",
+          "name": "Zauber"
+        },
+        "strongAttack": {
+          "description": "Erhalte einen starken Angriff mit schwächenden Effekten.",
+          "name": "Starker Angriff",
+          "oneSpecial": {
+            "description": "Füge dem starken Angriff einen Spezialeffekt hinzu.",
+            "name": "Ein Spezialeffekt"
+          },
+          "twoSpecials": {
+            "description": "Füge dem starken Angriff zwei Spezialeffekte hinzu.",
+            "name": "Zwei Spezialeffekte"
+          }
+        },
+        "strongAttackBlockAction": {
+          "action": "Aktion wählen",
+          "description": "Blockiere eine bestimmte Aktion für getroffene Ziele.",
+          "name": "Aktion blockieren",
+          "specialText": "Das Ziel kann die Aktion {action} bis zum Ende seines nächsten Zuges nicht ausführen."
+        },
+        "strongAttackBlockAllyVision": {
+          "description": "Getroffene Ziele können deine Verbündeten nicht sehen.",
+          "name": "Sicht auf Verbündete blockieren",
+          "specialText": "Das Ziel kann die Verbündeten dieses NSCs bis zum Ende seines nächsten Zuges nicht sehen."
+        },
+        "strongAttackBlockFreeAttacks": {
+          "description": "Blockiere freie Angriffe für getroffene Ziele.",
+          "name": "Freie Angriffe blockieren",
+          "specialText": "Das Ziel kann bis zum Ende seines nächsten Zuges keine freien Angriffe ausführen."
+        },
+        "strongAttackBlockHpRecovery": {
+          "description": "Blockiere die LP-Erholung getroffener Ziele.",
+          "name": "LP-Erholung blockieren",
+          "specialText": "Das Ziel kann bis zum Ende seines nächsten Zuges keine LP regenerieren."
+        },
+        "strongAttackBlockMpRecovery": {
+          "description": "Blockiere die GP-Erholung getroffener Ziele.",
+          "name": "GP-Erholung blockieren",
+          "specialText": "Das Ziel kann bis zum Ende seines nächsten Zuges keine GP regenerieren."
+        },
+        "strongAttackBlockSelfVision": {
+          "description": "Getroffene Ziele können dich nicht sehen.",
+          "name": "Sicht auf sich selbst blockieren",
+          "specialText": "Das Ziel kann diesen NSC bis zum Ende seines nächsten Zuges nicht sehen."
+        },
+        "strongAttackStripResAndImm": {
+          "description": "Getroffene Ziele verlieren Resistenzen und Immunitäten.",
+          "name": "Resistenzen und Immunitäten entfernen",
+          "specialText": "Das Ziel verliert alle Resistenzen und Immunitäten und kann bis zum Ende seines nächsten Zuges keine erhalten."
+        },
+        "syphonMind": {
+          "description": "Erhöhe die GP-Kosten von Gegnern.",
+          "name": "Geist anzapfen",
+          "ruleText": "<div>Bestiary Volume I, S. 44</div>"
+        }
+      },
+      "sentinel": {
+        "avenge": {
+          "action": {
+            "label": "Aktionen wählen",
+            "melee": "Nahkampfangriffe",
+            "ranged": "Fernkampfangriffe",
+            "spell": "Offensive Zauber"
+          },
+          "description": "Schlage gegen bestimmte Arten offensiver Aktionen zurück.",
+          "name": "Rächen",
+          "ruleText": "<div>Bestiary Volume I, S. 49</div><div>Gewählte Aktion(en): {actions}</div>"
+        },
+        "barricade": {
+          "actionText": "<div>Bestiary Volume I, S. 49</div><div>Gewählte(r) Schadenstyp(en): {damageTypes}</div>",
+          "description": "Nutze GP, um dir und Verbündeten Resistenz gegen bestimmte Schadenstypen zu gewähren.",
+          "name": "Barrikade"
+        },
+        "intercept": {
+          "description": "Schütze deine Verbündeten vor Gefahr, indem du dich selbst opferst.",
+          "name": "Abfangen",
+          "ruleText": "<div>Bestiary Volume I, S. 48</div>"
+        },
+        "name": "Wächter",
+        "normalAttackStatus": {
+          "description": {
+            "dazed": "Ziele erleiden Benommen.",
+            "shaken": "Ziele erleiden Erschüttert.",
+            "slow": "Ziele erleiden Verlangsamt.",
+            "weak": "Ziele erleiden Geschwächt."
+          },
+          "specialText": {
+            "dazed": "Jedes von diesem Angriff getroffene Ziel erleidet Benommen.",
+            "shaken": "Jedes von diesem Angriff getroffene Ziel erleidet Erschüttert.",
+            "slow": "Jedes von diesem Angriff getroffene Ziel erleidet Verlangsamt.",
+            "weak": "Jedes von diesem Angriff getroffene Ziel erleidet Geschwächt."
+          }
+        },
+        "reassuringAura": {
+          "description": "Gewähre Verbündeten Immunität gegen einen bestimmten Statuseffekt.",
+          "name": "Beruhigende Aura",
+          "ruleText": "<div>Bestiary Volume I, S. 49</div><div>Gewählter Statuseffekt: {status}</div>"
+        },
+        "reduceProgress": {
+          "description": "Behindere unter bestimmten Umständen die gegnerische Manipulation von Uhren.",
+          "name": "Fortschritt verringern",
+          "ruleText": "<div>Bestiary Volume I, S. 49</div><div>Gewählte Statuseffekte: {status1} und {status2}</div>"
+        },
+        "spell": {
+          "description": "Erlerne einen Zauber aus einer Liste mit Fokus auf Schadensminderung. Erhalte außerdem +10 GP.",
+          "name": "Zauber"
+        },
+        "strongAttackDispel": {
+          "description": "Entferne unter bestimmten Umständen anhaltende magische Effekte bei einem Treffer.",
+          "name": "Starker Angriff Bannen",
+          "specialText": "Wenn ein Ziel unter {status} leidet und von einem oder mehreren Zaubern mit einer <b>Dauer</b> von \"Szene\" betroffen ist, ist dieses Ziel nicht mehr von diesen Zaubern betroffen."
+        },
+        "threaten": {
+          "description": "Zwinge Gegner, dich anzugreifen.",
+          "name": "Bedrohen",
+          "ruleText": "<div>Bestiary Volume I, S. 48</div>"
+        },
+        "unwaveringSupport": {
+          "description": "Unterstütze Bösewichte, indem du ihre kritische Erfolgschance verbesserst, wenn sie sich auf Charakterzüge berufen.",
+          "name": "Unerschütterliche Unterstützung",
+          "ruleText": "<div>Bestiary Volume I, S. 48</div>"
+        },
+        "vulnerabilityBlock": {
+          "description": "Wandle eine einzelne Anfälligkeit eines bestimmten Verbündeten in Resistenz um.",
+          "name": "Anfälligkeit blockieren",
+          "ruleText": "<div>Bestiary Volume I, S. 48</div>"
+        }
+      },
+      "support": {
+        "advise": {
+          "actionText": "<div>Bestiary Volume I, S. 52</div>",
+          "description": "Nutze GP, um Verbündeten bei der Erholung von Statuseffekten zu helfen und ihnen einen Bonus auf ihre nächste Probe zu geben.",
+          "name": "Beraten"
+        },
+        "followUpAttack": {
+          "description": "Lasse unter bestimmten Umständen dem Angriff eines Verbündeten einen eigenen Angriff folgen.",
+          "name": "Folgeangriff",
+          "ruleText": "<div>Bestiary Volume I, S. 53</div>"
+        },
+        "healingAura": {
+          "description": "Heile deine Verbündeten kontinuierlich.",
+          "name": "Heilende Aura",
+          "ruleText": "<div>Bestiary Volume I, S. 53</div>"
+        },
+        "improvedAdvise": {
+          "actionText": "<div><b>Verbessertes Beraten:</b> Bestiary Volume I, S. 52 & S. 53</div>",
+          "description": "Verbessert Beraten, sodass die Erholung von allen Statuseffekten ermöglicht wird.",
+          "name": "Verbessertes Beraten"
+        },
+        "inspire": {
+          "actionText": "<div>Bestiary Volume I, S. 52</div><div>Gewählte Ressource: {resource}<br>Gewähltes Attribut: {attribute}</div>",
+          "description": "Nutze GP, um eine Ressource eines Verbündeten zu regenerieren und eines seiner Attribute zu verbessern.",
+          "name": "Inspirieren",
+          "resource": "Ressource wählen"
+        },
+        "mpBattery": {
+          "description": "Bezahle GP-Kosten für deine Verbündeten.",
+          "name": "GP-Batterie",
+          "ruleText": "<div>Bestiary Volume I, S. 53</div>"
+        },
+        "name": "Unterstützer",
+        "oneLastCommand": {
+          "description": "Nutze eine deiner Spezialaktionen ein letztes Mal, wenn du besiegt wirst.",
+          "name": "Ein letzter Befehl",
+          "ruleText": "<div>Bestiary Volume I, S. 53</div>"
+        },
+        "oneSpellMpBonus": {
+          "description": "Wähle einen Zauber aus einer Liste mit Fokus auf Unterstützung. Erhalte außerdem +10 GP.",
+          "name": "Ein Zauber und GP-Bonus"
+        },
+        "strategicCommand": {
+          "actionText": "<div>Bestiary Volume I, S. 53</div>",
+          "description": "Nutze GP, damit ein Verbündeter sofort nach dir am Zug ist und einen Schadensbonus erhält.",
+          "name": "Strategischer Befehl"
+        },
+        "twoSpells": {
+          "description": "Wähle zwei Zauber aus einer Liste mit Fokus auf Unterstützung.",
+          "name": "Zwei Zauber"
+        },
+        "vulnerabilityBlock": {
+          "description": "Wandle eine einzelne Anfälligkeit eines bestimmten Verbündeten in Resistenz um.",
+          "name": "Anfälligkeit blockieren",
+          "ruleText": "<div>Bestiary Volume I, S. 52</div>"
+        }
+      }
+    },
+    "settings": {
+      "actorsTabButtonPlacement": {
+        "bottom": "Unten",
+        "hint": "Wo im Akteure-Tab soll der Button angezeigt werden?",
+        "name": "Button-Positionierung",
+        "none": "Nicht anzeigen",
+        "top": "Oben"
+      },
+      "showInSystemTools": {
+        "name": "Button in den ProjectFU-Systemwerkzeugen anzeigen?"
+      },
+      "userDataFiles": {
+        "delete": "Datendatei entfernen",
+        "fileLoaded": {
+          "error": "Datei konnte nicht geladen werden",
+          "success": "Datei geladen"
+        },
+        "filePicker": {
+          "hint": "Datendateien sind .json-Dateien, deren Struktur dem QuickNPC-Schema entspricht.",
+          "prompt": "Neue Datendatei wählen",
+          "tooltip": "Datendatei wählen..."
+        },
+        "fileType": "Dateityp:",
+        "fileValidated": {
+          "error": "Datei ist ungültig",
+          "success": "Datei ist gültig"
+        },
+        "hint": "Datendateien können genutzt werden, um die verfügbaren Optionen im Assistenten und/oder Designer zu erweitern.",
+        "label": "Datendatei-Manager öffnen",
+        "name": "Benutzerdefinierte Datendateien",
+        "reload": "Datendatei neu laden",
+        "save": "Speichern"
+      }
+    },
+    "species": {
+      "beast": {
+        "name": "Bestie",
+        "opposedCheckBonus": {
+          "description": "Erhalte einen Bonus auf bestimmte vergleichende Proben.",
+          "name": "Bonus auf vergleichende Proben",
+          "ruleText": "<div>Bestiary Volume I, S. 70</div>"
+        },
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Bestien-Zauberliste und erhalte +10 GP.",
+          "name": "Bestien-Zauber"
+        }
+      },
+      "construct": {
+        "additionalVulnerability": {
+          "description": "Eine zusätzliche Anfälligkeit gegen einen der Schadenstypen: Luft, Blitz, Feuer, Eis.",
+          "name": "Zusätzliche Anfälligkeit"
+        },
+        "name": "Konstrukt",
+        "opposedCheckBonus": {
+          "description": "Erhalte einen Bonus auf bestimmte vergleichende Proben.",
+          "name": "Bonus auf vergleichende Proben",
+          "ruleText": "<div>Bestiary Volume I, S. 70</div>"
+        },
+        "statusImmunities": {
+          "description": "Erhalte Immunität gegen zwei beliebige Statuseffekte.",
+          "name": "Statusimmunitäten"
+        }
+      },
+      "demon": {
+        "name": "Dämon",
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Dämonen-Zauberliste und erhalte +10 GP.",
+          "name": "Dämonen-Zauber"
+        },
+        "upgradeResToAbs": {
+          "description": "Werte eine Resistenz zu Absorption auf.",
+          "name": "Resistenz zu Absorption aufwerten"
+        }
+      },
+      "elemental": {
+        "additionalVulnerability": {
+          "description": "Eine zusätzliche Anfälligkeit, vorzugsweise gegensätzlich zur primären Natur des Wesens.",
+          "name": "Zusätzliche Anfälligkeit"
+        },
+        "name": "Elementar",
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Elementar-Zauberliste und erhalte +10 GP.",
+          "name": "Elementar-Zauber"
+        },
+        "upgradeImmToAbs": {
+          "description": "Werte eine Immunität zu Absorption auf.",
+          "name": "Immunität zu Absorption aufwerten"
+        }
+      },
+      "humanoid": {
+        "name": "Humanoid",
+        "opposedCheckBonus": {
+          "description": "Erhalte einen Bonus auf bestimmte vergleichende Proben.",
+          "name": "Bonus auf vergleichende Proben",
+          "ruleText": "<div>Bestiary Volume I, S. 72</div>"
+        },
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Humanoiden-Zauberliste und erhalte +10 GP.",
+          "name": "Humanoiden-Zauber"
+        }
+      },
+      "monster": {
+        "name": "Monster",
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Monster-Zauberliste und erhalte +10 GP.",
+          "name": "Monster-Zauber"
+        }
+      },
+      "plant": {
+        "name": "Pflanze",
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Pflanzen-Zauberliste und erhalte +10 GP.",
+          "name": "Pflanzen-Zauber"
+        },
+        "thorns": {
+          "description": "Verursache geringen Schaden an Nahkampfangreifern.",
+          "name": "Dornen",
+          "ruleText": "<div>Bestiary Volume I, S. 73</div>"
+        }
+      },
+      "undead": {
+        "additionalVulnerability": {
+          "description": "Eine zusätzliche Anfälligkeit gegen einen der Schadenstypen: Luft, Blitz, Erde, Feuer, Eis.",
+          "name": "Zusätzliche Anfälligkeit"
+        },
+        "name": "Untot",
+        "spell": {
+          "description": "Wähle einen Zauber aus einer Untoten-Zauberliste und erhalte +10 GP.",
+          "name": "Untoten-Zauber"
+        },
+        "undeadHealing": {
+          "description": "Untote können durch Heilungseffekte Schaden erleiden.",
+          "name": "Untoten-Heilung",
+          "ruleText": "<div>Grundregelwerk, S. 305</div>"
+        },
+        "upgradeImmToAbs": {
+          "description": "Werte Finster-Immunität zu Finster-Absorption auf.",
+          "name": "Immunität zu Absorption aufwerten"
+        }
+      }
+    },
+    "spell": {
+      "acceleration": {
+        "description": "Gewähre dem Ziel zusätzliche Aktionen während seiner Züge.",
+        "name": "Beschleunigung",
+        "spellText": "Du krümmst das Gefüge der Zeit. Bis dieser Zauber endet, erhält das Ziel die Fähigkeit, während jedes seiner Züge eine einzelne zusätzliche Aktion auszuführen. Sobald das Ziel insgesamt zwei durch diesen Zauber gewährte zusätzliche Aktionen ausgeführt hat, endet dieser Zauber."
+      },
+      "anomaly": {
+        "description": "Mache einen Gegner anfällig gegen einen Schadenstyp, gegen den er normalerweise unempfindlich ist.",
+        "name": "Anomalie",
+        "spellText": "Du veränderst die wahre Natur deines Ziels. Bis dieser Zauber endet, wird das Ziel, falls es Schaden einer Art erleiden würde, die es absorbiert oder gegen die es immun ist, stattdessen so behandelt, als wäre es gegen diesen Schadenstyp anfällig. Sobald dies geschieht, endet dieser Zauber."
+      },
+      "areaStatus": {
+        "description": "Verursache einen Statuseffekt bei mehreren Zielen.",
+        "name": "Flächenstatus",
+        "spellText": "<div>Wähle eine beliebige Anzahl an Wesen, die du sehen kannst: Jedes von ihnen erleidet {status}.</div>"
+      },
+      "aura": {
+        "description": "Verbessere die M. Vert. von bis zu drei Zielen.",
+        "name": "Aura",
+        "spellText": "Du projizierst deine Seele außerhalb deines Körpers und lässt sie die Ziele umgeben, um sie vor gefährlicher Magie zu schützen. Bis dieser Zauber endet, darf jedes Ziel seine Magieverteidigung gegen alle Effekte, die auf sie zielen, als 12 behandeln (es darf weiterhin seinen normalen Wert nutzen, falls dieser höher als 12 ist)."
+      },
+      "awaken": {
+        "description": "Verbessere ein Attribut eines Ziels.",
+        "name": "Erwachen",
+        "spellText": "Du ermöglichst einem Wesen, seine Lebensenergie zu bündeln, um zuvor Unmögliches zu vollbringen. Wähle ein Attribut: <b>Geschicklichkeit</b>, <b>Einsicht</b>, <b>Macht</b> oder <b>Willenskraft</b>. Bis dieser Zauber endet, behandelt das Ziel das gewählte Attribut so, als wäre es eine Würfelgröße höher (bis zu einem Maximum von <b>W12</b>)."
+      },
+      "barrier": {
+        "description": "Verbessere die Vert. von bis zu drei Zielen.",
+        "name": "Barriere",
+        "spellText": "Du projizierst deine Seele außerhalb deines Körpers und webst sie zu einer Barriere, um die Ziele vor Angriffen zu schützen. Bis dieser Zauber endet, darf jedes Ziel seine Verteidigung gegen alle Effekte, die auf sie zielen, als 12 behandeln (es darf weiterhin seinen normalen Wert nutzen, falls dieser höher als 12 ist)."
+      },
+      "breath": {
+        "description": "Verursache moderaten Schaden an einem einzelnen Ziel.",
+        "name": "Atem",
+        "spellText": "<div>Das Ziel erleidet {damageType}-Schaden.</div>"
+      },
+      "cleanse": {
+        "description": "Entferne Statuseffekte von bis zu drei Zielen.",
+        "name": "Reinigen",
+        "spellText": "Du stärkst und reinigst die Seelenenergie, die durch deine Gefährten fließt. Jedes Ziel erholt sich von allen Statuseffekten."
+      },
+      "curse": {
+        "description": "Verursache einen Statuseffekt bei einem einzelnen Ziel.",
+        "name": "Fluch",
+        "spellText": "Das Ziel erleidet {status}."
+      },
+      "curseXL": {
+        "description": "Verursache zwei Statuseffekte bei einem einzelnen Ziel.",
+        "name": "Fluch XL",
+        "spellText": "<div>Das Ziel erleidet {status1} und {status2}.</div>",
+        "status1": "Erster Statuseffekt",
+        "status2": "Zweiter Statuseffekt"
+      },
+      "cursedBreath": {
+        "description": "Verursache schweren Schaden und einen Statuseffekt bei einem einzelnen Ziel.",
+        "name": "Verfluchter Atem",
+        "spellText": "<div>Das Ziel erleidet {damageType}-Schaden und {status}.</div>"
+      },
+      "darkWeapon": {
+        "description": "Verzaubere eine Waffe, sodass sie Finster-Schaden verursacht.",
+        "name": "Finsterwaffe",
+        "spellText": "Du durchtränkst eine Waffe mit finsterer Energie. Bis dieser Zauber endet, wird jeglicher Schaden der Waffe zu <b>Finster</b>-Schaden. Wenn du diese Waffe ausgerüstet hast, während du diesen Zauber wirkst, darfst du als Teil derselben Aktion einen <b>freien Angriff</b> mit ihr ausführen.<br>Dieser Zauber kann nur auf eine Waffe gewirkt werden, die von einem willigen Wesen ausgerüstet ist."
+      },
+      "devastation": {
+        "description": "Verursache massiven Schaden an einer beliebigen Anzahl von Zielen.",
+        "name": "Verwüstung",
+        "spellText": "<div>Wähle eine beliebige Anzahl an Wesen, die du sehen kannst: Jedes von ihnen erleidet 30 {damageType}-Schaden. Du darfst diesen Zauber nur einmal pro Zug wirken.</div><div>Dieser Zauber sollte nur Champion- und Elite-Wesen der Stufe 30 oder höher gegeben werden, und diese Wesen dürfen ihn nur während ihres letzten Zuges in der Runde wirken.</div>"
+      },
+      "dispel": {
+        "description": "Beende anhaltende Effekte auf einem einzelnen Ziel.",
+        "name": "Bannen",
+        "spellText": "Du entfesselst eine Welle negativer Energie und reinigst ein Wesen von aller Magie. Wenn das Ziel von einem oder mehreren Zaubern mit einer <b>Dauer</b> von \"Szene\" betroffen ist, ist es stattdessen nicht mehr von diesen Zaubern betroffen."
+      },
+      "divination": {
+        "description": "Erlaube dir, ein Ziel zum Neuwürfeln einer Probe zu zwingen.",
+        "name": "Weissagung",
+        "spellText": "Du wirfst einen kurzen Blick in die Zukunft. Bis dieser Zauber endet, kannst du, nachdem ein Wesen, das du sehen kannst, eine Probe durchgeführt hat, sofern es weder ein <b>Patzer</b> noch ein <b>kritischer Erfolg</b> war, dieses Wesen zwingen, <b>beide</b> Würfel neu zu würfeln. Sobald du auf diese Weise <b>zwei</b> Neuwürfe erzwungen hast, endet dieser Zauber."
+      },
+      "drainSpirit": {
+        "description": "Lasse ein einzelnes Ziel GP verlieren, während du deine eigenen regenerierst.",
+        "name": "Geist entziehen",
+        "spellText": "Du zehrst an der Psyche eines Wesens. Das Ziel verliert 【HW + 15】 Geistpunkte. Danach regenerierst du Geistpunkte in Höhe der Hälfte des erlittenen Geistpunkte-Verlusts (wurde der Verlust auf irgendeine Weise auf 0 reduziert, regenerierst du nichts)."
+      },
+      "drainVigor": {
+        "description": "Verursache Finster-Schaden an einem einzelnen Wesen, während du deine eigenen LP regenerierst.",
+        "name": "Lebenskraft entziehen",
+        "spellText": "Du stiehlst die Lebenskraft eines anderen Wesens. Das Ziel erleidet <b>Finster</b>-Schaden. Danach regenerierst du Lebenspunkte in Höhe der Hälfte des erlittenen Lebenspunkte-Verlusts (wurde der Verlust auf irgendeine Weise auf 0 reduziert, regenerierst du nichts)."
+      },
+      "elementalShroud": {
+        "description": "Gewähre bis zu drei Zielen Resistenz gegen einen elementaren Schadenstyp.",
+        "name": "Elementarschleier",
+        "spellText": "Du webst magische Energie und schützt die Ziele vor der Wut der Elemente. Wähle einen Schadenstyp: <b>Luft</b>, <b>Blitz</b>, <b>Erde</b>, <b>Feuer</b> oder <b>Eis</b>. Bis dieser Zauber endet, erhält jedes Ziel Resistenz gegen den gewählten Schadenstyp."
+      },
+      "elementalWeapon": {
+        "description": "Verzaubere eine Waffe, sodass sie Schaden eines elementaren Schadenstyps verursacht.",
+        "name": "Elementarwaffe",
+        "spellText": "Du durchtränkst eine Waffe mit elementarer Energie. Wähle einen Schadenstyp: <b>Luft</b>, <b>Blitz</b>, <b>Erde</b>, <b>Feuer</b> oder <b>Eis</b>. Bis dieser Zauber endet, wird jeglicher Schaden der Waffe zu dem gewählten Schadenstyp. Wenn du diese Waffe ausgerüstet hast, während du diesen Zauber wirkst, darfst du als Teil derselben Aktion einen <b>freien Angriff</b> mit ihr ausführen.<br>Dieser Zauber kann nur auf eine Waffe gewirkt werden, die von einem willigen Wesen ausgerüstet ist."
+      },
+      "enrage": {
+        "description": "Verursache Wütend bei mehreren Zielen.",
+        "name": "Erzürnen",
+        "spellText": "<div>Du bringst ein Wesen dazu, jegliche Beherrschung zu verlieren und ungestüm zu handeln. Das Ziel erleidet Wütend und kann während seines nächsten Zuges nicht die Aktionen <b>Beschützen</b> oder <b>Zauber</b> ausführen.</div>"
+      },
+      "flare": {
+        "description": "Verursache massiven Feuerschaden, der Resistenzen ignoriert, an einem einzelnen Ziel.",
+        "name": "Flare",
+        "spellText": "<div>Du kanalisierst einen einzelnen Feuerstrahl auf deinen Gegner, dessen Temperatur so hoch ist, dass er die meisten Verteidigungen durchdringt. Das Ziel erleidet Feuerschaden.</div><div>Schaden, der durch diesen Zauber verursacht wird, ignoriert Resistenzen.</div>"
+      },
+      "fulgur": {
+        "description": "Verursache schweren Blitzschaden an mehreren Zielen.",
+        "name": "Fulgur",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel erleidet Benommen.",
+        "spellText": "Du webst Elektrizität zu einer Welle knisternder Blitze. Jedes von diesem Zauber getroffene Ziel erleidet Blitzschaden."
+      },
+      "gamble": {
+        "description": "Verursache einen zufälligen Effekt basierend auf einem Wurf deines WLK-Würfels.",
+        "name": "Glücksspiel",
+        "spellText": "Du beschwörst einen Wirbel chaotischer Energie. Gib bis zu 20 Geistpunkte aus. Würfle deinen aktuellen <b>Willenskraft</b>-Würfel einmal für je 10 ausgegebene Geistpunkte beim Wirken dieses Zaubers und behalte den einzelnen Würfel, den du bevorzugst: Die Zahl auf diesem Würfel bestimmt den Effekt des Zaubers.<ul><li>1: Du verlierst die Hälfte deiner aktuellen Lebenspunkte und die Hälfte deiner aktuellen Geistpunkte.</li><li>2-3: Jedes in der Szene anwesende Wesen, einschließlich dir selbst, erleidet Vergiftet.</li><li>4-6: Jedes in der Szene anwesende Wesen, einschließlich dir selbst, erleidet Verlangsamt.</li><li>7-8: Wähle bis zu drei Wesen, die du sehen kannst: Jedes von ihnen regeneriert 50 Lebenspunkte und erholt sich von allen Statuseffekten.</li><li>9+: Wähle eine beliebige Anzahl an Wesen, die du sehen kannst: Jedes von ihnen erleidet 30 Schaden. Der Schadenstyp wird zufällig durch einen W6 bestimmt:<ul><li>1: <b>Luft</b></li><li>2: <b>Blitz</b></li><li>3: <b>Finster</b></li><li>4: <b>Erde</b></li><li>5: <b>Feuer</b></li><li>6: <b>Gift</b></li></ul>"
+      },
+      "glacies": {
+        "description": "Verursache schweren Eisschaden an mehreren Zielen.",
+        "name": "Glacies",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel erleidet Verlangsamt.",
+        "spellText": "Du überziehst deine Gegner mit einer dicken Frostschicht. Jedes von diesem Zauber getroffene Ziel erleidet Eisschaden."
+      },
+      "hallucination": {
+        "description": "Verursache nach Wahl Benommen oder Erschüttert bei mehreren Zielen.",
+        "name": "Halluzination",
+        "spellText": "Du täuschst die Sinne deiner Gegner und lässt sie bizarre oder furchterregende Halluzinationen erleben. Wähle <b>Benommen</b> oder <b>Erschüttert</b>: Du fügst jedem von diesem Zauber getroffenen Ziel den gewählten Statuseffekt zu."
+      },
+      "heal": {
+        "description": "Regeneriere LP von bis zu drei Zielen.",
+        "name": "Heilen",
+        "spellText": "Du belebst deine Gefährten, linderst ihre Schmerzen und heilst ihre Erschöpfung. Jedes Ziel regeneriert {amount} Lebenspunkte."
+      },
+      "iceberg": {
+        "description": "Verursache massiven Eisschaden, der Resistenzen ignoriert, an einem einzelnen Ziel.",
+        "name": "Eisberg",
+        "spellText": "<div>Eine Säule aus Eismagie umhüllt deinen Gegner und lässt seine Körpertemperatur schlagartig auf ein kritisches Niveau fallen. Das Ziel erleidet Eisschaden.</div><div>Schaden, der durch diesen Zauber verursacht wird, ignoriert Resistenzen.</div>"
+      },
+      "ignis": {
+        "description": "Verursache schweren Feuerschaden an mehreren Zielen.",
+        "name": "Ignis",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel erleidet Erschüttert.",
+        "spellText": "Du entfesselst ein versengendes Sperrfeuer gegen deine Gegner und beschwörst Flammen aus dem Nichts. Jedes von diesem Zauber getroffene Ziel erleidet Feuerschaden."
+      },
+      "lickWounds": {
+        "description": "Regeneriere deine eigenen LP.",
+        "name": "Wunden lecken",
+        "spellText": "Du regenerierst 20 Lebenspunkte. Dieser Wert erhöht sich auf 30 Lebenspunkte ab Stufe 20, auf 40 Lebenspunkte ab Stufe 40 oder auf 50 Lebenspunkte ab Stufe 60."
+      },
+      "lifeTheft": {
+        "description": "Verursache schweren Schaden an einem einzelnen Ziel und heile dich um einen Teil des verursachten Schadens.",
+        "name": "Lebensdiebstahl",
+        "spellText": "<div>Das Ziel erleidet {damageType}-Schaden. Danach regenerierst du Lebenspunkte in Höhe der Hälfte des erlittenen Lebenspunkte-Verlusts.</div>"
+      },
+      "lux": {
+        "description": "Verursache schweren Lichtschaden an mehreren Zielen.",
+        "name": "Lux",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel erleidet Benommen.",
+        "spellText": "Du bündelst deine innere Energie zu einer Salve blendender Seelenstrahlen. Jedes von diesem Zauber getroffene Ziel erleidet Lichtschaden."
+      },
+      "mercy": {
+        "description": "Verhindere, dass das Ziel auf 0 LP fällt.",
+        "name": "Gnade",
+        "spellText": "Du stärkst das Herz eines Wesens gegen Leid und Verzweiflung. Bis dieser Zauber endet, bleibt das Ziel, falls es auf 0 Lebenspunkte fallen würde, stattdessen mit genau 1 Lebenspunkt stehen. Sobald dies geschieht, endet dieser Zauber."
+      },
+      "mindTheft": {
+        "description": "Verursache schweren Schaden an einem einzelnen Ziel und regeneriere anschließend GP.",
+        "name": "Geistdiebstahl",
+        "spellText": "Das Ziel erleidet {damageType}-Schaden. Danach regenerierst du Geistpunkte in Höhe der Hälfte des erlittenen Lebenspunkte-Verlusts."
+      },
+      "mirror": {
+        "description": "Reflektiere schädliche Zauber zurück auf ihren Wirker.",
+        "name": "Spiegel",
+        "spellText": "Du verdrehst die Gesetze der Magie. Bis dieser Zauber endet, wird, falls ein offensiver Zauber auf das Ziel gewirkt wird, stattdessen das Wesen anvisiert, das diesen offensiven Zauber gewirkt hat (alle anderen Ziele des offensiven Zaubers werden wie gewohnt anvisiert). Sobald dies geschieht, endet dieser Zauber."
+      },
+      "omega": {
+        "description": "Lasse ein Ziel LP basierend auf seiner Stufe verlieren.",
+        "name": "Omega",
+        "spellText": "Du beschwörst Verhängnis über deinen Gegner und verwandelst Stärke in Gebrechlichkeit. Das Ziel verliert Lebenspunkte in Höhe von 【20 + halbe Stufe des Ziels】."
+      },
+      "poison": {
+        "description": "Verursache Vergiftet bei mehreren Zielen.",
+        "name": "Gift",
+        "spellText": "<div>Jedes von diesem Zauber getroffene Ziel erleidet Vergiftet.</div>"
+      },
+      "quicken": {
+        "description": "Ermögliche einem Ziel sofort einen freien Angriff.",
+        "name": "Beschleunigen",
+        "spellText": "Das Ziel darf sofort einen <b>freien Angriff</b> mit einer ausgerüsteten Waffe ausführen (oder mit einem <b>Basis-Angriff</b>, falls das Ziel ein NSC ist)."
+      },
+      "rage": {
+        "description": "Verursache Wütend bei mehreren Zielen.",
+        "name": "Raserei",
+        "spellText": "Jedes von diesem Zauber getroffene Ziel erleidet Wütend."
+      },
+      "reinforce": {
+        "description": "Mache dich und Verbündete immun gegen einen Statuseffekt deiner Wahl.",
+        "name": "Stärken",
+        "spellText": "<div>Du schützt die Ziele vor Angriffen, die Körper und Geist verderben würden. Wähle <b>Benommen</b>, <b>Wütend</b>, <b>Vergiftet</b>, <b>Erschüttert</b>, <b>Verlangsamt</b> oder <b>Geschwächt</b>. Bis dieser Zauber endet, wird jedes Ziel immun gegen den gewählten Statuseffekt.</div>"
+      },
+      "shell": {
+        "description": "Erhalte Resistenz gegen physischen Schaden.",
+        "name": "Schale",
+        "spellText": "Bis dieser Zauber endet, erhältst du Resistenz gegen <b>physischen</b> Schaden."
+      },
+      "soulShroud": {
+        "description": "Gewähre bis zu drei Zielen Resistenz gegen einen nicht-elementaren Schadenstyp.",
+        "name": "Seelenschleier",
+        "spellText": "Wähle einen Schadenstyp: <b>Finster</b>, <b>Licht</b> oder <b>Gift</b>. Bis dieser Zauber endet, erhält jedes Ziel Resistenz gegen den gewählten Schadenstyp."
+      },
+      "soulWeapon": {
+        "description": "Verzaubere eine Waffe, sodass sie Lichtschaden verursacht.",
+        "name": "Seelenwaffe",
+        "spellText": "Du durchtränkst eine Waffe mit der reinigenden Energie deines Geistes. Bis dieser Zauber endet, wird jeglicher Schaden der Waffe zu <b>Licht</b>-Schaden. Wenn du diese Waffe ausgerüstet hast, während du diesen Zauber wirkst, darfst du als Teil derselben Aktion einen <b>freien Angriff</b> mit ihr ausführen.<br>Dieser Zauber kann nur auf eine Waffe gewirkt werden, die von einem willigen Wesen ausgerüstet ist."
+      },
+      "stop": {
+        "description": "Lasse das Ziel eine Aktion verlieren.",
+        "name": "Stopp",
+        "spellText": "Du fängst einen Gegner in einem Kreis veränderter Zeit und veränderten Raums. Das Ziel führt in seinem nächsten Zug eine Aktion weniger aus (bis zu einem Minimum von 0 Aktionen)."
+      },
+      "terra": {
+        "description": "Verursache schweren Erdschaden an mehreren bodengebundenen Zielen.",
+        "name": "Terra",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel führt in seinem nächsten Zug eine Aktion weniger aus (bis zu einem Minimum von 0 Aktionen).",
+        "spellText": "Zackige Felsspitzen brechen unter deinen Gegnern aus dem Boden und umschließen sie. Jedes von diesem Zauber getroffene Ziel erleidet Erdschaden. Dieser Zauber kann keine Wesen anvisieren, die fliegen, schweben, fallen oder sich anderweitig in der Luft befinden."
+      },
+      "thunderbolt": {
+        "description": "Verursache massiven Blitzschaden, der Resistenzen ignoriert, an einem einzelnen Ziel.",
+        "name": "Donnerkeil",
+        "spellText": "<div>Du lässt einen Blitz auf deinen Gegner einschlagen. Das Ziel erleidet Blitzschaden.</div><div>Schaden, der durch diesen Zauber verursacht wird, ignoriert Resistenzen.</div>"
+      },
+      "torpor": {
+        "description": "Verursache nach Wahl Verlangsamt oder Geschwächt bei mehreren Zielen.",
+        "name": "Trägheit",
+        "spellText": "Du erstickst die Seelenenergie, die durch die Körper deiner Gegner fließt, und behinderst ihre Bewegungen. Wähle <b>Verlangsamt</b> oder <b>Geschwächt</b>: Du fügst jedem von diesem Zauber getroffenen Ziel den gewählten Statuseffekt zu."
+      },
+      "umbra": {
+        "description": "Verursache schweren Finster-Schaden an mehreren Zielen.",
+        "name": "Umbra",
+        "opportunity": "Jedes von diesem Zauber getroffene Ziel erleidet Geschwächt.",
+        "spellText": "Ein Sturm finsterer Energie verwandelt Materie zu Asche. Jedes von diesem Zauber getroffene Ziel erleidet Finster-Schaden."
+      },
+      "ventus": {
+        "description": "Verursache schweren Luftschaden an mehreren Zielen.",
+        "name": "Ventus",
+        "opportunity": "Jedes fliegende Ziel, das von diesem Zauber getroffen wird, muss sofort landen.",
+        "spellText": "Du beschwörst die Macht der Winde gegen deinen Gegner. Jedes von diesem Zauber getroffene Ziel erleidet Luftschaden."
+      },
+      "vortex": {
+        "description": "Verbessere deine Verteidigung gegen Fernkampfangriffe.",
+        "name": "Wirbel",
+        "spellText": "Ein tosender Sturm umgibt dich und weht Pfeile und Kugeln fort. Bis dieser Zauber endet, erhältst du einen Bonus von +2 auf deine Verteidigung gegen <b>Fernkampf</b>angriffe."
+      },
+      "warCry": {
+        "description": "Gewähre einen Bonus auf Präzisionsproben.",
+        "name": "Kriegsschrei",
+        "spellText": "Bis dieser Zauber endet, erhält jedes Ziel einen Bonus von +1 auf Präzisionsproben."
+      },
+      "weaken": {
+        "description": "Verstärke Schaden eines gewählten Typs auf einem einzelnen Ziel.",
+        "name": "Schwächen",
+        "spellText": "<div>Bis dieser Zauber endet, erleidet das Ziel 5 Zusatzschaden aus allen Quellen, die <b>{damageType}</b>-Schaden verursachen.</div>"
+      }
+    },
+    "spellList": {
+      "elementalist": "Elementaristen-Zauber",
+      "entropist": "Entropisten-Zauber",
+      "npc": "NSC-Zauber",
+      "spiritist": "Spiritisten-Zauber"
+    },
+    "skillList": {
+      "boss": {
+        "battlefield": "Schlachtfeld-Bossfähigkeiten",
+        "control": "Kontroll-Bossfähigkeiten",
+        "destructive": "Zerstörungs-Bossfähigkeiten",
+        "elemental": "Elementar-Bossfähigkeiten",
+        "objective": "Zielsetzungs-Bossfähigkeiten",
+        "summoner": "Beschwörer-Bossfähigkeiten",
+        "survival": "Überlebens-Bossfähigkeiten"
+      },
+      "negative": "Bestiarium Negative Fähigkeiten"
+    },
+    "spells": {
+      "costPerTarget": "{amount}xZ GP",
+      "duration": {
+        "instant": "Unmittelbar",
+        "scene": "Szene"
+      },
+      "targets": {
+        "self": "Selbst",
+        "single": "Ein Wesen",
+        "special": "Speziell",
+        "upToThree": "Bis zu drei Wesen",
+        "weapon": "Eine Waffe"
+      },
+      "totalCost": "{amount} GP"
+    },
+    "statusEffects": {
+      "dazed": "Benommen",
+      "enraged": "Wütend",
+      "poisoned": "Vergiftet",
+      "shaken": "Erschüttert",
+      "slow": "Verlangsamt",
+      "weak": "Geschwächt"
+    },
+    "step": {
+      "assignAffinity": {
+        "blank": "Schadenstyp wählen...",
+        "immunity": "Immunität zuweisen",
+        "resistance": "Resistenz zuweisen",
+        "upgradeImmToAbs": "Immunität zu Absorption aufwerten",
+        "upgradeResToAbs": "Resistenz zu Absorption aufwerten",
+        "vulnerability": "Anfälligkeit zuweisen"
+      },
+      "assignStatusImmunity": {
+        "blank": "Statuseffekt wählen...",
+        "name": "Statusimmunität zuweisen"
+      },
+      "chooseMagicAttributes": {
+        "blank": "Attribute wählen...",
+        "name": "Magie-Attribute wählen"
+      },
+      "chooseSkill": {
+        "blank": "Auswählen...",
+        "boss": "Bossfähigkeit wählen",
+        "customization": "Anpassung wählen",
+        "negative": "Negative Fähigkeit wählen",
+        "role": "Rollenfähigkeit wählen",
+        "skill": "Fähigkeit wählen",
+        "skillPoint": {
+          "cost": "Kostet {number} Fähigkeitspunkt(e)",
+          "gain": "Erhalte {number} Fähigkeitspunkt(e)"
+        },
+        "spell": "Zauber wählen"
+      },
+      "chooseTraits": {
+        "name": "Charakterzüge wählen",
+        "npcName": "NSC-Name",
+        "traits": "Charakterzüge"
+      },
+      "conditionalBonusSkill": {
+        "description": "Erhalte eine zusätzliche Fähigkeitswahl im Austausch für einen Nachteil.",
+        "drawback": "Akzeptiere diesen Nachteil...",
+        "name": "Bedingte Bonusfähigkeit",
+        "no": "Ablehnen",
+        "options": "...und erhalte einen dieser Vorteile:",
+        "yes": "Akzeptieren"
+      },
+      "configureAttack": {
+        "attackName": "Angriffsname",
+        "attributes": {
+          "blank": "Attribute wählen...",
+          "label": "Attribute"
+        },
+        "damageType": {
+          "blank": "Schadenstyp wählen...",
+          "label": "Schadenstyp"
+        },
+        "name": "Angriff konfigurieren",
+        "nestedChoice": {
+          "blank": "Auswählen...",
+          "label": "Zusätzliche Konfiguration"
+        },
+        "range": {
+          "blank": "Reichweite wählen...",
+          "label": "Angriffsreichweite"
+        },
+        "special": {
+          "blank": "Spezialeffekt wählen...",
+          "label": "Spezialeffekt"
+        }
+      },
+      "configureAttributes": {
+        "attributes": {
+          "dex": "Geschicklichkeit",
+          "ins": "Einsicht",
+          "mig": "Macht",
+          "wlp": "Willenskraft"
+        },
+        "blank": "Auswählen...",
+        "name": "Attribute konfigurieren"
+      },
+      "designAttack": {
+        "attackName": {
+          "default": "Basis-Angriff",
+          "label": "Angriffsname"
+        },
+        "attributes": {
+          "label": "Attribute"
+        },
+        "blank": "Auswählen...",
+        "createMore": {
+          "label": "Weiteren Basis-Angriff erstellen?"
+        },
+        "damageType": {
+          "label": "Schadenstyp"
+        },
+        "name": "Basis-Angriff entwerfen",
+        "range": {
+          "label": "Reichweite"
+        }
+      },
+      "finish": {
+        "confirm": "Prüfe, ob alles stimmt, und klicke dann auf 'Weiter', um den Akteur zu erstellen.",
+        "header": "Alles fertig!"
+      },
+      "selectAttributeDistribution": {
+        "attributeDistribution": {
+          "balanced": {
+            "description": "W8, W8, W8, W8",
+            "label": "Ausgeglichen"
+          },
+          "hyperSpecialized": {
+            "description": "W12, W8, W6, W6",
+            "label": "Hochspezialisiert"
+          },
+          "specialized": {
+            "description": "W10, W10, W6, W6",
+            "label": "Spezialisiert"
+          },
+          "standard": {
+            "description": "W10, W8, W8, W6",
+            "label": "Standard"
+          }
+        },
+        "name": "Attributsverteilung wählen"
+      },
+      "selectLevel": {
+        "blank": "Stufe wählen...",
+        "name": "Stufe wählen"
+      },
+      "selectRank": {
+        "blank": "Rang wählen...",
+        "name": "Rang wählen"
+      },
+      "selectRole": {
+        "blank": "Rolle wählen...",
+        "name": "Rolle wählen"
+      },
+      "selectSpecies": {
+        "blank": "Spezies wählen...",
+        "name": "Spezies wählen"
+      },
+      "upgradeAttribute": {
+        "name": "Attribut verbessern",
+        "blank": "Attribut wählen...",
+        "attribute": {
+          "dex": "Geschicklichkeit",
+          "ins": "Einsicht",
+          "mig": "Macht",
+          "wlp": "Willenskraft"
+        }
+      }
+    },
+    "wizard": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "open": "Quick-NSC-Assistent öffnen",
+      "title": "Quick-NSC-Assistent",
+      "min": "Min: {min}",
+      "max": "Max: {max}"
+    }
+  }
+}

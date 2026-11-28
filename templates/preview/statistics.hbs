@@ -1,7 +1,7 @@
 <div class="stats border-left border-bottom">
     <span class="attributes">
         {{#each attributes}}
-            <span>{{localize (concat 'QUICKNPC.preview.' @key)}} {{this}}</span>
+            <span>{{localize (concat 'QUICKNPC.preview.' @key)}} {{localize (concat 'QUICKNPC.attributeDice.' this)}}</span>
         {{/each}}
     </span>
     <span class="hp border-left">
