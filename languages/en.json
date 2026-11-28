@@ -786,13 +786,18 @@
         "enhancingGuard": {
           "description": "Deal more damage and ignore resistances after guarding.",
           "name": "Enhancing Guard",
-          "ruleText": "<div>Bestiary Volume I p33</div>"
+          "ruleText": "<div>Bestiary Volume I p33</div><div>Chosen attack: {attack}</div>",
+          "attack": {
+            "label": "Choose Attack",
+            "normal": "Normal Attack",
+            "strong": "Strong Attack"
+          }
         },
         "name": "Brute",
         "soreLoser": {
           "description": "Sometimes cause status effects after you fail an Opposed Check.",
           "name": "Sore Loser",
-          "ruleText": "<div>Bestiary Volume I p33</div>"
+          "ruleText": "<div>Bestiary Volume I p33</div><div>Chosen status effect: {status}</div>"
         },
         "specialArmor": {
           "attacks": "Attacks",
