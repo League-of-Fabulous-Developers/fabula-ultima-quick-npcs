@@ -6,10 +6,11 @@
 .window-content.quick-npc-wizard,
 .quick-npc-wizard .window-content form {
   display: grid;
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: auto auto;
   grid-gap: 0.5rem;
 
   .preview {
+    width: 500px;
     background: linear-gradient(to right, darkmagenta, color-mix(in srgb, darkmagenta 100%, white 80%));
 
     .divider {
@@ -392,6 +393,7 @@
   }
 
   .stepper {
+    width: 400px;
     > header {
       display: flex;
     }

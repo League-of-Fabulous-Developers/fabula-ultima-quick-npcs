@@ -23,7 +23,6 @@ export class QuickNpcWizard extends foundry.applications.api.HandlebarsApplicati
       ],
     },
     position: {
-      width: 900,
       height: 'auto',
     },
     form: {

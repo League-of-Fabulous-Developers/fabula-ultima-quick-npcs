@@ -23,7 +23,6 @@ export class NpcDesigner extends foundry.applications.api.HandlebarsApplicationM
       ],
     },
     position: {
-      width: 900,
       height: 'auto',
     },
     form: {

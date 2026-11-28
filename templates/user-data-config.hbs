@@ -1,8 +1,7 @@
 <form>
     <div class="flexrow">
         <div class="picker flex0">
-            {{filePicker type=".json" target="dataFile"
-                         tooltip=(localize 'QUICKNPC.settings.userDataFiles.filePicker.tooltip')}}
+          <file-picker type=".json" name="dataFile" data-tooltip="QUICKNPC.settings.userDataFiles.filePicker.tooltip"></file-picker>
         </div>
         <div class="flexcol">
             <span>{{localize 'QUICKNPC.settings.userDataFiles.filePicker.prompt'}}</span>
@@ -48,6 +47,6 @@
         {{/each}}
     </div>
     <div>
-        <button>{{localize 'QUICKNPC.settings.userDataFiles.save'}}</button>
+        <button type="button" data-action="save">{{localize 'QUICKNPC.settings.userDataFiles.save'}}</button>
     </div>
 </form>

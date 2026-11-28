@@ -41,7 +41,7 @@ export class Stepper {
       currentStep = new CurrentStep(formValues);
       let redoData = this.#redoData.at(-1);
       if (redoData) {
-        canRedo = foundry.utils.objectsEqual(formValues, redoData);
+        canRedo = foundry.utils.equals(formValues, redoData);
       }
     } catch (cause) {
       const msg = `Invalid data for step ${CurrentStep?.name}`;
