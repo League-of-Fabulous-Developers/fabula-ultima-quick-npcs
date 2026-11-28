@@ -258,6 +258,15 @@
               }
             }
           }
+        },
+        "choices": {
+          "attack": {
+            "label": "QUICKNPC.role.brute.enhancingGuard.attack.label",
+            "options": {
+              "normal": "QUICKNPC.role.brute.enhancingGuard.attack.normal",
+              "strong": "QUICKNPC.role.brute.enhancingGuard.attack.strong"
+            }
+          }
         }
       },
       "soreLoser": {
@@ -271,6 +280,17 @@
                 "summary": "QUICKNPC.role.brute.soreLoser.description",
                 "description": "QUICKNPC.role.brute.soreLoser.ruleText"
               }
+            }
+          }
+        },
+        "choices": {
+          "status": {
+            "label": "QUICKNPC.commonChoices.status",
+            "options": {
+              "dazed": "QUICKNPC.statusEffects.dazed",
+              "shaken": "QUICKNPC.statusEffects.shaken",
+              "slow": "QUICKNPC.statusEffects.slow",
+              "weak": "QUICKNPC.statusEffects.weak"
             }
           }
         }

@@ -434,7 +434,7 @@ export const designerSkillList = {
 
       if (specialization === 'magicSpecialization') {
         changes.bonuses = {
-          accuracy: model.bonuses.magic + 3,
+          magic: model.bonuses.magic + 3,
         };
       }
 
