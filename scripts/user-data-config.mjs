@@ -5,47 +5,69 @@ import { validate } from './generated/schema-validator.mjs';
 /**
  * @property {Set<string>} object
  */
-export class UserDataConfig extends FormApplication {
-  #cache = {};
-
-  /**
-   * @return FormApplicationOptions
-   */
-  static get defaultOptions() {
-    return Object.assign(super.defaultOptions, {
-      id: 'quick-npc-user-data-config',
-      classes: ['quick-npc-user-data-config'],
+export class UserDataConfig extends foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.api.Application,
+) {
+  static DEFAULT_OPTIONS = {
+    id: 'quick-npc-user-data-config',
+    tag: 'form',
+    window: {
+      contentClasses: ['quick-npc-user-data-config'],
       title: 'QUICKNPC.settings.userDataFiles.name',
+    },
+    position: {
       width: 900,
       height: 'auto',
+    },
+    form: {
       closeOnSubmit: false,
       submitOnChange: true,
-    });
-  }
+      handler: UserDataConfig.#handleFormChange,
+    },
+    actions: {
+      delete: UserDataConfig.#onDeleteDataFile,
+      refresh: UserDataConfig.#onRefreshDataFile,
+      save: UserDataConfig.#onSave,
+    },
+  };
 
-  get template() {
-    return '/modules/fabula-ultima-quick-npcs/templates/user-data-config.hbs';
-  }
+  static PARTS = {
+    main: {
+      id: 'main',
+      template: '/modules/fabula-ultima-quick-npcs/templates/user-data-config.hbs',
+    },
+  };
+
+  #cache = {};
+  #dataFiles;
 
   constructor() {
-    super(new Set([...game.settings.get(MODULE, SETTINGS.userDataFiles)]));
+    super();
+    this.#dataFiles = new Set([...game.settings.get(MODULE, SETTINGS.userDataFiles)]);
   }
 
-  async _updateObject(event, formData) {
-    if (event.type === 'change' && formData.dataFile) {
-      delete this.#cache[formData.dataFile];
-      this.object.add(formData.dataFile);
+  static async #handleFormChange(event) {
+    if (
+      event.type === 'change' &&
+      event.target instanceof foundry.applications.elements.HTMLFilePickerElement &&
+      event.target.name === 'dataFile'
+    ) {
+      const dataFile = event.target.value;
+      delete this.#cache[dataFile];
+      this.#dataFiles.add(dataFile);
       this.render();
     }
-    if (event.type === 'submit') {
-      game.settings.set(MODULE, SETTINGS.userDataFiles, [...this.object]);
-      this.close();
-    }
   }
 
-  async getData(options = {}) {
+  static async #onSave() {
+    await game.settings.set(MODULE, SETTINGS.userDataFiles, [...this.#dataFiles]);
+    return this.close();
+  }
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const userDataFiles = [];
-    for (let file of this.object) {
+    for (let file of this.#dataFiles) {
       if (!(file in this.#cache)) {
         let fileFound = false;
         let fileValid = false;
@@ -76,26 +98,27 @@ export class UserDataConfig extends FormApplication {
 
       userDataFiles.push(this.#cache[file]);
     }
-    return Object.assign(await super.getData(options), {
-      userDataFiles,
-    });
+    context.userDataFiles = userDataFiles;
+    return context;
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find('[data-index] [data-action]').on('click', (event) => {
-      const action = event.currentTarget.dataset.action;
-      const idx = Number(event.currentTarget.closest('[data-index]').dataset.index);
-      const filesAsArray = [...this.object];
-      if (action === 'delete') {
-        delete this.#cache[filesAsArray[idx]];
-        filesAsArray.splice(idx, 1);
-        this.object = new Set(filesAsArray);
-        this.render();
-      } else if (action === 'refresh') {
-        delete this.#cache[filesAsArray[idx]];
-        this.render();
-      }
-    });
+  static #onDeleteDataFile(event) {
+    const idx = Number(event.target.closest('[data-index]').dataset.index);
+    if (Number.isInteger(idx)) {
+      const filesAsArray = [...this.#dataFiles];
+      delete this.#cache[filesAsArray[idx]];
+      filesAsArray.splice(idx, 1);
+      this.#dataFiles = new Set(filesAsArray);
+      this.render();
+    }
+  }
+
+  static #onRefreshDataFile(event) {
+    const idx = Number(event.target.closest('[data-index]').dataset.index);
+    if (Number.isInteger(idx)) {
+      const filesAsArray = [...this.#dataFiles];
+      delete this.#cache[filesAsArray[idx]];
+      this.render();
+    }
   }
 }
