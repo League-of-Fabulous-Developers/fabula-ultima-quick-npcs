@@ -1,7 +1,7 @@
 <div class="immunities border-bottom border-left">
     {{#each statusImmunities}}
         {{#if this}}
-            <div>{{localize 'QUICKNPC.preview.statusImmunity' status=@key}}</div>
+            <div>{{localize 'QUICKNPC.preview.statusImmunity' status=(localize (concat 'QUICKNPC.statusEffects.' @key))}}</div>
         {{/if}}
     {{/each}}
 </div>
