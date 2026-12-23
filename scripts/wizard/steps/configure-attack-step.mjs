@@ -99,7 +99,7 @@ export class ConfigureAttackStep extends AbstractStep {
     }
 
     return {
-      name: formValues.name ?? current.attacks[attackKey].name,
+      name: formValues.name?.trim() || current.attacks[attackKey].name,
       attributes: attributes,
       selectedAttributes: formValues.attributes,
       ranges: ranges,
