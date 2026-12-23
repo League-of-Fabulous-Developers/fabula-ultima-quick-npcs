@@ -137,7 +137,7 @@ export class AbstractChooseSkillStep extends AbstractStep {
     const selectedChoices = Object.fromEntries(
       Object.keys(choices).map((key) => {
         let formValue = formValues[`choice.${key}`];
-        if (!formValue && choices[key].editor) {
+        if (!formValue?.trim() && choices[key].editor) {
           formValue = game.i18n.localize(choices[key].defaultText ?? '');
         }
         return [key, formValue];

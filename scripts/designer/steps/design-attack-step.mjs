@@ -39,7 +39,7 @@ export class DesignAttackStep extends AbstractStep {
     const [firstSelectedAttribute = '', secondSelectedAttribute = ''] = formValues.attributes ?? [];
 
     return {
-      name: formValues.name ?? game.i18n.localize('QUICKNPC.step.designAttack.attackName.default'),
+      name: formValues.name?.trim() || game.i18n.localize('QUICKNPC.step.designAttack.attackName.default'),
       attributes: CONSTANTS.attributes,
       firstSelectedAttribute: firstSelectedAttribute,
       secondSelectedAttribute: secondSelectedAttribute,
@@ -72,7 +72,7 @@ export class DesignAttackStep extends AbstractStep {
     model.updateSource({
       attacks: {
         [attackIndex]: {
-          name: name.trim(),
+          name: name.trim() || _loc('QUICKNPC.step.designAttack.attackName.default'),
           attributes: attributes,
           range: range,
           damageType: damageType,

@@ -57,10 +57,14 @@ export const designerSkillList = {
     apply: (model, context, choices) => {
       const ruleIndex = (context[ruleIndexKey] ??= 0);
       context[ruleIndexKey]++;
-      const {
-        name = game.i18n.localize('QUICKNPC.designer.skill.crisisEffect.choices.name.default'),
-        text = game.i18n.localize('QUICKNPC.designer.skill.crisisEffect.choices.text.default'),
-      } = choices;
+      let { name, text } = choices;
+
+      name = name?.trim()
+        ? name.trim()
+        : game.i18n.localize('QUICKNPC.designer.skill.crisisEffect.choices.name.default');
+      text = text?.trim()
+        ? text?.trim()
+        : game.i18n.localize('QUICKNPC.designer.skill.crisisEffect.choices.text.default');
 
       model.updateSource({
         rules: {
@@ -187,10 +191,10 @@ export const designerSkillList = {
       },
     },
     apply: (model, context, choices) => {
-      const {
-        name = game.i18n.localize('QUICKNPC.designer.skill.finalAct.choices.name.default'),
-        text = game.i18n.localize('QUICKNPC.designer.skill.finalAct.choices.text.default'),
-      } = choices;
+      let { name, text } = choices;
+
+      name = name?.trim() ? name.trim() : game.i18n.localize('QUICKNPC.designer.skill.finalAct.choices.name.default');
+      text = text?.trim() ? text.trim() : game.i18n.localize('QUICKNPC.designer.skill.finalAct.choices.text.default');
 
       model.updateSource({
         rules: {
@@ -358,11 +362,13 @@ export const designerSkillList = {
     apply: (model, context, choices) => {
       const ruleIndex = (context[ruleIndexKey] ??= 0);
       context[ruleIndexKey]++;
-      const {
-        name = game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.name.default'),
-        trigger = game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.trigger.default'),
-        text = game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.text.default'),
-      } = choices;
+      let { name, trigger, text } = choices;
+
+      name = name?.trim() ? name.trim() : game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.name.default');
+      trigger = trigger?.trim()
+        ? trigger.trim()
+        : game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.trigger.default');
+      text = text?.trim() ? text.trim() : game.i18n.localize('QUICKNPC.designer.skill.reaction.choices.text.default');
 
       model.updateSource({
         rules: {
@@ -531,10 +537,14 @@ export const designerSkillList = {
     apply: (model, context, choices) => {
       const actionIndex = (context[actionIndexKey] ??= 0);
       context[actionIndexKey]++;
-      const {
-        name = game.i18n.localize('QUICKNPC.designer.skill.uniqueAction.choices.name.default'),
-        text = game.i18n.localize('QUICKNPC.designer.skill.uniqueAction.choices.text.default'),
-      } = choices;
+      let { name, text } = choices;
+
+      name = name?.trim()
+        ? name.trim()
+        : game.i18n.localize('QUICKNPC.designer.skill.uniqueAction.choices.name.default');
+      text = text?.trim()
+        ? text?.trim()
+        : game.i18n.localize('QUICKNPC.designer.skill.uniqueAction.choices.text.default');
 
       model.updateSource({
         actions: {
